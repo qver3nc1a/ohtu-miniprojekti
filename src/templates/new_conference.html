@@ -15,6 +15,11 @@
     {% endif %}
     <form action="/add_conference" method="post">
         <p>
+            <label for="key">Viiteavain:</label>
+            <input type="text" name="key" value="{{ form.key if form else '' }}" required>
+        </p>
+        
+        <p>
             <label for="author">Kirjoittaja:</label>
             <input type="text" name="author" value="{{ form.author if form else '' }}" required>
         </p>

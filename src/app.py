@@ -55,6 +55,7 @@ def new_conference():
 
 @app.route("/add_conference", methods=["POST"])
 def add_new_conference():
+    key = request.form["key"].strip()
     author = request.form["author"].strip()
     title = request.form["title"].strip()
     booktitle = request.form["booktitle"].strip()
@@ -70,7 +71,7 @@ def add_new_conference():
     publisher = request.form["publisher"].strip()
     address = request.form["address"].strip()
 
-    if not title or not author:
+    if not key or not title or not author:
         return render_template(
             "new_conference.html",
             error="Otsikko ja kirjoittaja ovat pakollisia",
@@ -99,6 +100,7 @@ def add_new_conference():
             )
 
     add_conference(
+        key,
         author,
         title,
         booktitle,
