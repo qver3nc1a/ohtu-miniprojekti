@@ -73,7 +73,8 @@ def add_new_conference():
     if not title or not author:
         return render_template(
             "new_conference.html",
-            error="Otsikko ja kirjoittaja ovat pakollisia"
+            error="Otsikko ja kirjoittaja ovat pakollisia",
+            form=request.form
         )
     if year:
         try:
@@ -81,17 +82,20 @@ def add_new_conference():
         except ValueError:
             return render_template(
                 "new_conference.html",
-                error="Vuoden täytyy olla numero"
+                error="Vuoden täytyy olla numero",
+                form=request.form
             )
         if year < 0:
             return render_template(
                 "new_conference.html",
-                error="Vuosi ei voi olla negatiivinen"
+                error="Vuosi ei voi olla negatiivinen",
+                form=request.form
             )
         if year > 2026:
             return render_template(
                 "new_conference.html",
-                error="Vuosi ei voi olla tulevaisuudessa"
+                error="Vuosi ei voi olla tulevaisuudessa",
+                form=request.form
             )
 
     add_conference(
@@ -126,7 +130,8 @@ def add_new_paper():
     if not author or not title or not year:
         return render_template(
             "new_paper.html",
-            error="Tekijä, otsikko, julkaisu ja julkaisuvuosi ovat pakollisia"
+            error="Tekijä, otsikko, julkaisu ja julkaisuvuosi ovat pakollisia",
+            form=request.form
         )
     try:
         year = int(year)
@@ -137,17 +142,20 @@ def add_new_paper():
     except ValueError:
         return render_template(
             "new_paper.html",
-            error="Vuoden, vuosikerran ja numeron täytyy olla numeroita"
+            error="Vuoden, vuosikerran ja numeron täytyy olla numeroita",
+            form=request.form
         )
     if year < 0:
         return render_template(
             "new_paper.html",
-            error="Vuosi ei voi olla negatiivinen"
+            error="Vuosi ei voi olla negatiivinen",
+            form=request.form
         )
     if year > 2026:
         return render_template(
             "new_paper.html",
-            error="Vuosi ei voi olla tulevaisuudessa"
+            error="Vuosi ei voi olla tulevaisuudessa",
+            form=request.form
         )
 
     add_paper(
@@ -180,24 +188,28 @@ def add_new_book():
     if not title or not author or not year:
         return render_template(
             "new_book.html",
-            error="Otsikko, kirjoittaja ja julkaisuvuosi ovat pakollisia"
+            error="Otsikko, kirjoittaja ja julkaisuvuosi ovat pakollisia",
+            form=request.form
         )
     try:
         year = int(year)
     except ValueError:
         return render_template(
             "new_book.html",
-            error="Vuoden täytyy olla numero"
+            error="Vuoden täytyy olla numero",
+            form=request.form
         )
     if year < 0:
         return render_template(
             "new_book.html",
-            error="Vuosi ei voi olla negatiivinen"
+            error="Vuosi ei voi olla negatiivinen",
+            form=request.form
         )
     if year > 2026:
         return render_template(
             "new_book.html",
-            error="Vuosi ei voi olla tulevaisuudessa"
+            error="Vuosi ei voi olla tulevaisuudessa",
+            form=request.form
         )
 
     add_book(
