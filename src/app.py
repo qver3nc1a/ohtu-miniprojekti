@@ -74,7 +74,7 @@ def add_new_conference():
     if not key or not title or not author:
         return render_template(
             "new_conference.html",
-            error="Otsikko ja kirjoittaja ovat pakollisia",
+            error="Viiteavain, otsikko ja kirjoittaja ovat pakollisia",
             form=request.form
         )
     if year:
@@ -129,10 +129,10 @@ def add_new_paper():
     number = request.form["number"].strip()
     pages = request.form["pages"].strip()
 
-    if not author or not title or not year:
+    if not key or not author or not title or not journal or not year:
         return render_template(
             "new_paper.html",
-            error="Tekijä, otsikko, julkaisu ja julkaisuvuosi ovat pakollisia",
+            error="Viiteavain, tekijä, otsikko, julkaisu ja julkaisuvuosi ovat pakollisia",
             form=request.form
         )
     try:
@@ -187,10 +187,10 @@ def add_new_book():
     publisher = request.form["publisher"].strip()
     address = request.form["address"].strip()
 
-    if not title or not author or not year:
+    if not key or not title or not author or not year:
         return render_template(
             "new_book.html",
-            error="Otsikko, kirjoittaja ja julkaisuvuosi ovat pakollisia",
+            error="Viiteavain, otsikko, kirjoittaja ja julkaisuvuosi ovat pakollisia",
             form=request.form
         )
     try:
