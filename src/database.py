@@ -9,6 +9,35 @@ def get_connection():
 def create_tables():
     connect = get_connection()
 
+    connect.execute("""
+            CREATE TABLE IF NOT EXISTS all_references (
+                id INTEGER PRIMARY KEY,
+                ref_type TEXT NOT NULL,
+                key TEXT NOT NULL,
+                author TEXT,
+                editor TEXT,
+                title TEXT,
+                booktitle TEXT,
+                publisher TEXT,
+                school TEXT,
+                institution TEXT,
+                journal TEXT,
+                year INTEGER,
+                volume TEXT,
+                number TEXT,
+                chapter TEXT,
+                pages TEXT,
+                series TEXT,
+                type TEXT,
+                howpublished TEXT,
+                address TEXT,
+                edition TEXT,
+                month TEXT,
+                organization TEXT,
+                note TEXT
+            );
+        """)
+
     # Luo paperit
     connect.execute("""
         CREATE TABLE IF NOT EXISTS papers (
@@ -41,6 +70,7 @@ def create_tables():
     connect.execute("""
         CREATE TABLE IF NOT EXISTS conferences (
             id INTEGER PRIMARY KEY,
+            key TEXT NOT NULL,
             author TEXT NOT NULL,
             title TEXT NOT NULL,
             booktitle TEXT,
