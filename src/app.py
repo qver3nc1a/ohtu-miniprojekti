@@ -224,9 +224,36 @@ def add_new_book():
     )
     return redirect("/")
 
-@app.route("/references.bib")
+@app.route("/references.bib", methods=["GET", "POST"])
 def create_bibtex_file():
-    references = create_file()
+    if request.method == "POST":
+        selected_references = request.form.getlist("selected_references")
+
+        if not selected_references:
+            return "Ei valittuja viitteitä.", 400
+
+        paper_ids = []
+        book_ids = []
+
+        for selected_reference in selected_references:
+            try:
+                reference_type, reference_id = selected_reference.split(":", 1)
+                reference_id = int(reference_id)
+            except (TypeError, ValueError):
+                continue
+
+            if reference_type == "paper":
+                paper_ids.append(reference_id)
+            elif reference_type == "book":
+                book_ids.append(reference_id)
+
+        if not paper_ids and not book_ids:
+            return "Ei valittuja viitteitä.", 400
+
+        references = create_file(paper_ids=paper_ids, book_ids=book_ids)
+    else:
+        references = create_file()
+
     return Response(
         references,
         mimetype="application/x-bibtex",
