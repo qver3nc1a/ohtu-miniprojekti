@@ -1,5 +1,24 @@
 from src.papers import get_papers
 from src.books import get_books
+from src import db
+
+def list_references(type=None):
+    if type:
+        sql = "SELECT * FROM all_references WHERE ref_type = ?"
+        references_sql = db.query(sql, (type,))
+    else:
+        sql = "SELECT * FROM all_references ORDER BY ref_type"
+        references_sql = db.query(sql)
+    references = ""
+
+    for reference in references_sql:
+            references += f"@{reference["ref_type"]}{{{reference["key"]},\n"
+            for value in reference.keys()[3:]:
+                if reference[value]:
+                     references += f"    {value} = {{{reference[value]}}},\n"
+            references += f"}}\n\n"
+
+    return references
 
 def create_file(paper_ids=None, book_ids=None):
     papers = get_papers()
