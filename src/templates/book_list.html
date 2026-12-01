@@ -10,6 +10,8 @@
 
     <h1>Tallennetut kirjat</h1>
 
+    <form method="post" action="/references.bib">
+        <button type="submit">Lataa valitut viitteet</button>
     {% for book in books %}
         <article>
             <h2>{{ book.title }}</h2>
@@ -23,11 +25,16 @@
             {% if book.address %}
                 <p><strong>Osoite:</strong> {{ book.address }}</p>
             {% endif %}
+            <label>
+                <input type="checkbox" name="selected_references" value="book:{{ book.id }}">
+                Valitse kirja
+            </label>
         </article>
     {% else %}
         <p>Kirjoja ei ole vielä lisätty.</p>
     {% endfor %}
 
+    </form>
 
 </body>
 </html>
