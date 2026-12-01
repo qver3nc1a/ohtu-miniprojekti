@@ -55,6 +55,7 @@ def new_conference():
 
 @app.route("/add_conference", methods=["POST"])
 def add_new_conference():
+    key = request.form["key"].strip()
     author = request.form["author"].strip()
     title = request.form["title"].strip()
     booktitle = request.form["booktitle"].strip()
@@ -70,10 +71,11 @@ def add_new_conference():
     publisher = request.form["publisher"].strip()
     address = request.form["address"].strip()
 
-    if not title or not author:
+    if not key or not title or not author:
         return render_template(
             "new_conference.html",
-            error="Otsikko ja kirjoittaja ovat pakollisia"
+            error="Viiteavain, otsikko ja kirjoittaja ovat pakollisia",
+            form=request.form
         )
     if year:
         try:
@@ -81,20 +83,24 @@ def add_new_conference():
         except ValueError:
             return render_template(
                 "new_conference.html",
-                error="Vuoden täytyy olla numero"
+                error="Vuoden täytyy olla numero",
+                form=request.form
             )
         if year < 0:
             return render_template(
                 "new_conference.html",
-                error="Vuosi ei voi olla negatiivinen"
+                error="Vuosi ei voi olla negatiivinen",
+                form=request.form
             )
         if year > 2026:
             return render_template(
                 "new_conference.html",
-                error="Vuosi ei voi olla tulevaisuudessa"
+                error="Vuosi ei voi olla tulevaisuudessa",
+                form=request.form
             )
 
     add_conference(
+        key,
         author,
         title,
         booktitle,
@@ -123,10 +129,11 @@ def add_new_paper():
     number = request.form["number"].strip()
     pages = request.form["pages"].strip()
 
-    if not author or not title or not year:
+    if not key or not author or not title or not journal or not year:
         return render_template(
             "new_paper.html",
-            error="Tekijä, otsikko, julkaisu ja julkaisuvuosi ovat pakollisia"
+            error="Viiteavain, tekijä, otsikko, julkaisu ja julkaisuvuosi ovat pakollisia",
+            form=request.form
         )
     try:
         year = int(year)
@@ -137,17 +144,20 @@ def add_new_paper():
     except ValueError:
         return render_template(
             "new_paper.html",
-            error="Vuoden, vuosikerran ja numeron täytyy olla numeroita"
+            error="Vuoden, vuosikerran ja numeron täytyy olla numeroita",
+            form=request.form
         )
     if year < 0:
         return render_template(
             "new_paper.html",
-            error="Vuosi ei voi olla negatiivinen"
+            error="Vuosi ei voi olla negatiivinen",
+            form=request.form
         )
     if year > 2026:
         return render_template(
             "new_paper.html",
-            error="Vuosi ei voi olla tulevaisuudessa"
+            error="Vuosi ei voi olla tulevaisuudessa",
+            form=request.form
         )
 
     add_paper(
@@ -177,27 +187,31 @@ def add_new_book():
     publisher = request.form["publisher"].strip()
     address = request.form["address"].strip()
 
-    if not title or not author or not year:
+    if not key or not title or not author or not year:
         return render_template(
             "new_book.html",
-            error="Otsikko, kirjoittaja ja julkaisuvuosi ovat pakollisia"
+            error="Viiteavain, otsikko, kirjoittaja ja julkaisuvuosi ovat pakollisia",
+            form=request.form
         )
     try:
         year = int(year)
     except ValueError:
         return render_template(
             "new_book.html",
-            error="Vuoden täytyy olla numero"
+            error="Vuoden täytyy olla numero",
+            form=request.form
         )
     if year < 0:
         return render_template(
             "new_book.html",
-            error="Vuosi ei voi olla negatiivinen"
+            error="Vuosi ei voi olla negatiivinen",
+            form=request.form
         )
     if year > 2026:
         return render_template(
             "new_book.html",
-            error="Vuosi ei voi olla tulevaisuudessa"
+            error="Vuosi ei voi olla tulevaisuudessa",
+            form=request.form
         )
 
     add_book(

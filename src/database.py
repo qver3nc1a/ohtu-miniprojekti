@@ -41,6 +41,7 @@ def create_tables():
     connect.execute("""
         CREATE TABLE IF NOT EXISTS conferences (
             id INTEGER PRIMARY KEY,
+            key TEXT NOT NULL,
             author TEXT NOT NULL,
             title TEXT NOT NULL,
             booktitle TEXT,
