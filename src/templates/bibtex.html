@@ -11,13 +11,10 @@
     <h1>BibTeX</h1>
 
     <form method="post" action="/references.bib">
+        <button type="submit">Lataa valitut viitteet</button>
+
         {% for paper in papers %}
             <article>
-                <label>
-                    <input type="checkbox" name="selected_references" value="paper:{{ paper.id }}">
-                    Valitse artikkeli
-                </label>
-
                 <p>@article&#123;{{ paper.key }},<br>
 
                 &emsp;author = &#123;{{ paper.author }}&#125;,<br>
@@ -35,6 +32,10 @@
                     &emsp;pages =  &#123;{{ paper.pages }}&#125;<br>
                 {% endif %}
                 &#125;</p>
+                <label>
+                    <input type="checkbox" name="selected_references" value="paper:{{ paper.id }}">
+                    Valitse
+                </label>
             </article>
         {% else %}
             <p>Artikkeleita ei ole vielä lisätty.</p>
@@ -42,11 +43,6 @@
 
         {% for book in books %}
             <article>
-                <label>
-                    <input type="checkbox" name="selected_references" value="book:{{ book.id }}">
-                    Valitse kirja
-                </label>
-
                 <p>@book&#123;{{ book.key }},<br>
 
                 &emsp;author = &#123;{{ book.author }}&#125;,<br>
@@ -59,14 +55,15 @@
                 {% endif %}
 
                 &#125;</p>
+                <label>
+                    <input type="checkbox" name="selected_references" value="book:{{ book.id }}">
+                    Valitse
+                </label>
             </article>
         {% else %}
             <p>Kirjoja ei ole vielä lisätty.</p>
         {% endfor %}
 
-        <p>
-            <button type="submit">Lataa valitut viitteet</button>
-        </p>
     </form>
 
 </body>
