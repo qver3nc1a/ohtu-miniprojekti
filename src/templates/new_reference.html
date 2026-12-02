@@ -1,0 +1,205 @@
+<script>
+    const form = document.querySelector('form[action="/add_reference"]');
+    const requiredByType = {
+        paper: ["key", "title", "author", "year", "journal"],
+        book: ["key", "title", "author", "year"],
+        conference: ["key", "title", "author"]
+    };
+
+    function updateRequiredFields() {
+        const type = form.querySelector('input[name="choice"]:checked').value;
+
+        form.querySelectorAll('input[name]:not([type="radio"])').forEach(input => {
+            input.required = requiredByType[type].includes(input.name);
+        });
+    }
+
+    form.querySelectorAll('input[name="choice"]').forEach(radio => {
+        radio.addEventListener("change", updateRequiredFields);
+    });
+
+    updateRequiredFields();
+</script>
+<main>  
+    <style>
+        .form-selector .field  {
+            display: none;
+            margin-top: 10px;
+        }
+
+        #paper:checked~.show-paper,
+        #book:checked~.show-book,
+        #conference:checked~.show-conference {
+            display: block;
+        }
+
+        .form-selector input[type="radio"] {
+            display: none;
+        }
+
+        .form-selector>label {
+            display: inline-block;
+            padding: 8px 16px;
+            background: #eeeeee;
+            cursor: pointer;
+            border-radius: 40px;
+        }
+
+        #paper:checked+label,
+        #book:checked+label,
+        #conference:checked+label {
+        background: #007bff;
+        color: white;
+        }
+
+    </style>
+
+    <form action="/add_reference" method="post">
+        <div class="form-selector">
+            <!-- 1. Option Radio Buttons -->
+            <input type="radio" name="choice" id="paper" checked value="paper">
+            <label for="paper">Artikkeli</label>
+
+            <input type="radio" name="choice" id="book" value="book">
+            <label for="book">Kirja</label>
+
+            <input type="radio" name="choice" id="conference" value="conference">
+            <label for="conference">Konferenssi</label>
+
+            <hr>
+            <!-- 2. Form Fields (Tagged with the options that reveal them) -->
+            <div class="field show-paper show-book show-conference">
+                <p>
+                    <label for="key">Viiteavain:</label>
+                    <input type="text" name="key" value="{{ form.key if form else '' }}">
+                </p>
+            </div>
+
+            <div class="field show-paper show-book show-conference">
+                <p>
+                    <label for="title">Otsikko:</label>
+                    <input type="text" name="title" value="{{ form.title if form else '' }}">
+                </p>
+            </div>
+
+            <div class="field show-paper show-book show-conference">
+                <p>
+                    <label for="author">Tekijä:</label>
+                    <input type="text" name="author" value="{{ form.author if form else '' }}">
+                </p>
+            </div>
+            
+            <div class="field show-paper show-book show-conference">
+                <p>
+                    <label for="year">Vuosi:</label>
+                    <input type="number" name="year" value="{{ form.year if form else '' }}">
+                </p>
+            </div>
+
+            <div class="field show-book show-conference">
+                <p>
+                    <label for="publisher">Kustantaja:</label>
+                    <input type="text" name="publisher" value="{{ form.publisher if form else '' }}">
+                </p>
+            </div>
+
+            <div class="field show-book show-conference">
+                <p>
+                    <label for="address">Osoite:</label>
+                    <input type="text" name="address" value="{{ form.address if form else '' }}">
+                </p>
+            </div>
+
+            <div class="field show-conference">
+                <p>
+                    <label for="booktitle">Konferenssijulkaisu:</label>
+                    <input type="text" name="booktitle" value="{{ form.booktitle if form else '' }}">
+                </p>
+            </div>
+
+            <div class="field show-conference">
+                <p>
+                    <label for="month">kuukausi:</label>
+                    <input type="text" name="month" value="{{ form.month if form else '' }}">
+                </p>
+            </div>
+
+            <div class="field show-conference">
+                <p>
+                <label for="editor">Editoija:</label>
+                <input type="text" name="editor" value="{{ form.editor if form else '' }}">
+                </p>
+            </div>
+
+            <div class="field show-paper show-conference">
+                <p>
+                <label for="volume">Vuosikerta:</label>
+                <input type="text" name="volume" value="{{ form.volume if form else '' }}">
+                </p>
+            </div>
+
+            <div class="field show-paper show-conference">
+                <p>
+                <label for="number">Numero:</label>
+                <input type="text" name="number" value="{{ form.number if form else '' }}">
+                </p>
+            </div>
+
+            <div class="field show-book show-conference">
+                <p>
+                <label for="series">Sarja:</label>
+                <input type="text" name="series" value="{{ form.series if form else '' }}">
+                </p>
+            </div>
+
+            <div class="field show-paper show-conference">
+                <p>
+            <label for="pages">Sivut:</label>
+                <input type="text" name="pages" value="{{ form.pages if form else '' }}">
+                </p>
+            </div>
+
+            <div class="field show-conference">
+                <p>
+                <label for="organization">Organisaatio:</label>
+                <input type="text" name="organization" value="{{ form.organization if form else '' }}"> 
+                </p>
+            </div>
+
+            <div class="field show-conference">
+                <p>
+                <label for="note">Nootti:</label>
+                <input type="text" name="note" value="{{ form.note if form else '' }}">
+                </p>
+            </div>
+
+            <div class="field show-conference">
+                <p>
+                <label for="annote">Annotaatio:</label>
+                <input type="text" name="annote" value="{{ form.annote if form else '' }}">
+                </p>
+            </div>
+
+            <div class="field show-paper">
+                <p>
+                    <label for="journal">Julkaisu:</label>
+                    <input type="text" name="journal" value="{{ form.journal if form else '' }}">
+                </p>
+            </div>
+            
+            
+            <div class="field show-paper">
+                <button type="submit">Lisää artikkeli</button>
+            </div>
+
+            <div class="field show-conference">
+                <button type="submit">Lisää konferenssi</button>
+            </div>
+
+            <div class="field show-book">
+                <button type="submit">Lisää kirja</button>
+            </div>
+
+        </div>
+    </form>
+</main>
