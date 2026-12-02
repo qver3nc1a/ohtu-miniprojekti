@@ -11,7 +11,7 @@ ${NEW_CONFERENCE_URL}  http://${SERVER}/new_conference
 ${PAPERS_URL}  http://${SERVER}/papers
 ${RESET_URL}  http://${SERVER}/reset_db
 ${BROWSER}    chromium
-${HEADLESS}   false
+${HEADLESS}   true
 
 *** Keywords ***
 Open And Configure Browser

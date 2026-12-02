@@ -23,22 +23,22 @@ def references():
     papers = get_papers()
     books = get_books()
     conferences = get_conferences()
-    return render_template("reference_list.html", papers=papers, books=books, conferences=conferences)
+    return render_template("list_reference.html", papers=papers, books=books, conferences=conferences)
 
 @app.route("/papers")
 def papers():
     papers = get_papers()
-    return render_template("paper_list.html", papers=papers)
+    return render_template("list_paper.html", papers=papers)
 
 @app.route("/books")
 def books():
     books = get_books()
-    return render_template("book_list.html", books=books)
+    return render_template("list_book.html", books=books)
 
 @app.route("/conferences")
 def conferences():
     conferences = get_conferences()
-    return render_template("conference_list.html", conferences=conferences)
+    return render_template("list_conference.html", conferences=conferences)
 
 @app.route("/new_paper")
 def new_paper():
