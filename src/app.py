@@ -4,6 +4,7 @@ from src.papers import add_paper, get_papers
 from src.books import add_book, get_books
 from src.conference import add_conference, get_conferences
 from src.references import create_file
+from src.search import search_references
 
 app = Flask(__name__)
 create_tables()
@@ -11,7 +12,20 @@ create_tables()
 
 @app.route("/")
 def index():
-    return render_template("index.html")
+    search_term = request.args.get("search", "").strip()
+
+    papers=[]
+    books=[]
+    conferences=[]
+    
+    if search_term:
+        references = search_references(search_term)
+        papers = [ref for ref in references if ref["type"] == "paper"]
+        books = [ref for ref in references if ref["type"] == "book"]
+        conferences = [ref for ref in references if ref["type"] == "conference"]
+
+    return render_template("index.html", papers=papers, books=books, conferences=conferences, search_term=search_term)
+
 
 @app.route("/references-menu")
 def references_menu():
