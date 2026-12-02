@@ -26,8 +26,8 @@ jobs:
         run: uv sync
       - name: Run pylint
         run: uv run pylint src
-      #- name: Run unit tests
-      #  run: uv run pytest tests
+      - name: Run unit tests
+        run: uv run pytest tests
       - name: Install Playwright browser
         run: uv run rfbrowser init chromium
       - name: Run robot tests
