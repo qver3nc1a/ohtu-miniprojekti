@@ -1,41 +1,45 @@
 <!DOCTYPE html>
-<html>
+<html lang="fi">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Uusi artikkeli</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body>
 
     <p>
-        <a href="/"><button type="button">Takaisin etusivulle</button></a>
+        <a class="button button-secondary" href="/">Takaisin etusivulle</a>
     </p>
 
     <h1>Lisää uusi artikkeli</h1>
     {% if error %}
-        <p style="color: red;">{{ error }}</p>
+        <p class="error" role="alert">{{ error }}</p>
     {% endif %}
+    <p class="required-note"><span class="required-marker" aria-hidden="true">*</span> Pakolliset kentät</p>
     <form action="/add_paper" method="post">
         <p>
-            <label for="key">Viiteavain:</label>
+            <label for="key">Viiteavain <span class="required-marker" aria-hidden="true">*</span></label>
             <input type="text" name="key" value="{{ form.key if form else '' }}" required>
         </p>
 
         <p>
-            <label for="author">Tekijä:</label>
+            <label for="author">Tekijä <span class="required-marker" aria-hidden="true">*</span></label>
             <input type="text" name="author" id='author' value="{{ form.author if form else '' }}" required>
         </p>
 
         <p>
-            <label for="title">Otsikko:</label>
+            <label for="title">Otsikko <span class="required-marker" aria-hidden="true">*</span></label>
             <input type="text" name="title" value="{{ form.title if form else '' }}" required>
         </p>
 
         <p>
-            <label for="journal">Julkaisu:</label>
+            <label for="journal">Julkaisu <span class="required-marker" aria-hidden="true">*</span></label>
             <input type="text" name="journal" value="{{ form.journal if form else '' }}" required>
         </p>
 
         <p>
-            <label for="year">Vuosi:</label>
+            <label for="year">Vuosi <span class="required-marker" aria-hidden="true">*</span></label>
             <input type="number" name="year" value="{{ form.year if form else '' }}" required>
         </p>
 
