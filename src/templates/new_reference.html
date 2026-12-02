@@ -1,24 +1,26 @@
 <script>
-    const form = document.querySelector('form[action="/add_reference"]');
-    const requiredByType = {
-        paper: ["key", "title", "author", "year", "journal"],
-        book: ["key", "title", "author", "year"],
-        conference: ["key", "title", "author"]
-    };
+    document.addEventListener("DOMContentLoaded", () => {
+        const form = document.querySelector('form[action="/add_reference"]');
+        const requiredByType = {
+            paper: ["key", "title", "author", "year", "journal"],
+            book: ["key", "title", "author", "year"],
+            conference: ["key", "title", "author"]
+        };
 
-    function updateRequiredFields() {
-        const type = form.querySelector('input[name="choice"]:checked').value;
+        function updateRequiredFields() {
+            const type = form.querySelector('input[name="choice"]:checked').value;
 
-        form.querySelectorAll('input[name]:not([type="radio"])').forEach(input => {
-            input.required = requiredByType[type].includes(input.name);
+            form.querySelectorAll('input[name]:not([type="radio"])').forEach(input => {
+                input.required = requiredByType[type].includes(input.name);
+            });
+        }
+
+        form.querySelectorAll('input[name="choice"]').forEach(radio => {
+            radio.addEventListener("change", updateRequiredFields);
         });
-    }
 
-    form.querySelectorAll('input[name="choice"]').forEach(radio => {
-        radio.addEventListener("change", updateRequiredFields);
+        updateRequiredFields();
     });
-
-    updateRequiredFields();
 </script>
 <main>  
     <style>
@@ -53,17 +55,29 @@
         }
 
     </style>
+<head>
+    <title>Uusi viite</title>
+</head>
+<body>
+    <p>
+        <a href="/"><button type="button">Takaisin etusivulle</button></a>
+    </p>
+
+    <h1>Lisää uusi viite</h1>
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
 
     <form action="/add_reference" method="post">
         <div class="form-selector">
             <!-- 1. Option Radio Buttons -->
-            <input type="radio" name="choice" id="paper" checked value="paper">
+            <input type="radio" name="choice" id="paper" value="paper" {% if selected_type == "paper" %}checked{% endif %}>
             <label for="paper">Artikkeli</label>
 
-            <input type="radio" name="choice" id="book" value="book">
+            <input type="radio" name="choice" id="book" value="book" {% if selected_type == "book" %}checked{% endif %}>
             <label for="book">Kirja</label>
 
-            <input type="radio" name="choice" id="conference" value="conference">
+            <input type="radio" name="choice" id="conference" value="conference" {% if selected_type == "conference" %}checked{% endif %}>
             <label for="conference">Konferenssi</label>
 
             <hr>
@@ -187,7 +201,7 @@
                 </p>
             </div>
             
-            
+            <!-- Lähetyspainikkeet -->
             <div class="field show-paper">
                 <button type="submit">Lisää artikkeli</button>
             </div>
@@ -202,4 +216,5 @@
 
         </div>
     </form>
+</body>
 </main>
