@@ -148,14 +148,14 @@
             <div class="field show-paper show-conference">
                 <p>
                 <label for="volume">Vuosikerta:</label>
-                <input type="text" name="volume" value="{{ form.volume if form else '' }}">
+                <input type="number" name="volume" value="{{ form.volume if form else '' }}">
                 </p>
             </div>
 
             <div class="field show-paper show-conference">
                 <p>
                 <label for="number">Numero:</label>
-                <input type="text" name="number" value="{{ form.number if form else '' }}">
+                <input type="number" name="number" value="{{ form.number if form else '' }}">
                 </p>
             </div>
 
@@ -203,15 +203,15 @@
             
             <!-- Lähetyspainikkeet -->
             <div class="field show-paper">
-                <button type="submit">Lisää artikkeli</button>
+                <button type="submit" value="paper">Lisää artikkeli</button>
             </div>
 
             <div class="field show-conference">
-                <button type="submit">Lisää konferenssi</button>
+                <button type="submit" value="conference">Lisää konferenssi</button>
             </div>
 
             <div class="field show-book">
-                <button type="submit">Lisää kirja</button>
+                <button type="submit" value="book">Lisää kirja</button>
             </div>
 
         </div>

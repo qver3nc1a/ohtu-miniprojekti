@@ -80,7 +80,7 @@ def add_new_reference():
     #book
     publisher = request.form["publisher"].strip()
     address = request.form["address"].strip()
-    print(choice, key, author, title, journal, year, volume, number, pages, booktitle, month, editor, series, organization, note, publisher, address)
+    #print(choice, key, author, title, journal, year, volume, number, pages, booktitle, month, editor, series, organization, note, publisher, address)
 
 
 
@@ -101,19 +101,19 @@ def add_new_reference():
                 number = int(number)
         except ValueError:
             return render_template(
-                "new_paper.html",
+                "new_reference.html",
                 error="Vuoden, vuosikerran ja numeron täytyy olla numeroita",
                 form=request.form
             )
         if year < 0:
             return render_template(
-                "new_paper.html",
+                "new_reference.html",
                 error="Vuosi ei voi olla negatiivinen",
                 form=request.form
             )
         if year > 2026:
             return render_template(
-                "new_paper.html",
+                "new_reference.html",
                 error="Vuosi ei voi olla tulevaisuudessa",
                 form=request.form
             )
@@ -140,19 +140,19 @@ def add_new_reference():
             year = int(year)
         except ValueError:
             return render_template(
-                "new_book.html",
+                "new_reference.html",
                 error="Vuoden täytyy olla numero",
                 form=request.form
             )
         if year < 0:
             return render_template(
-                "new_book.html",
+                "new_reference.html",
                 error="Vuosi ei voi olla negatiivinen",
                 form=request.form
             )
         if year > 2026:
             return render_template(
-                "new_book.html",
+                "new_reference.html",
                 error="Vuosi ei voi olla tulevaisuudessa",
                 form=request.form
             )
@@ -178,19 +178,19 @@ def add_new_reference():
                 year = int(year)
             except ValueError:
                 return render_template(
-                    "new_conference.html",
+                    "new_reference.html",
                     error="Vuoden täytyy olla numero",
                     form=request.form
                 )
             if year < 0:
                 return render_template(
-                    "new_conference.html",
+                    "new_reference.html",
                     error="Vuosi ei voi olla negatiivinen",
                     form=request.form
                 )
             if year > 2026:
                 return render_template(
-                    "new_conference.html",
+                    "new_reference.html",
                     error="Vuosi ei voi olla tulevaisuudessa",
                     form=request.form
                 )

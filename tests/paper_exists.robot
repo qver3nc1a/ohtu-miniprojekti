@@ -16,7 +16,7 @@ Paper exists After Submission
     Fill Field  volume   2
     Fill Field  number   1
     Fill Field  pages   1-4
-    Click  css=button[type="submit"]
+    Click  css=button[value="paper"]
     Go To  ${PAPERS_URL}
     Get Text  body  *=  John Smith
 
