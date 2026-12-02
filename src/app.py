@@ -52,10 +52,6 @@ def new_book():
 def new_conference():
     return render_template("new_reference.html", selected_type="conference")
 
-@app.route("/new_reference")
-def new_reference():
-    return render_template("new_reference.html", selected_type="paper")
-
 @app.route("/add_reference", methods=["POST"])
 def add_new_reference():
     #paper ja yhteiset kentät
@@ -80,11 +76,7 @@ def add_new_reference():
     #book
     publisher = request.form["publisher"].strip()
     address = request.form["address"].strip()
-    #print(choice, key, author, title, journal, year, volume, number, pages, booktitle, month, editor, series, organization, note, publisher, address)
 
-
-
-    # return redirect("/")
     #paper
     if choice == "paper":
         if not key or not author or not title or not journal or not year:
@@ -128,6 +120,7 @@ def add_new_reference():
             number,
             pages,
         )
+
     #book
     elif choice == "book":
         if not key or not title or not author or not year:
@@ -165,6 +158,7 @@ def add_new_reference():
             year,
             address,
         )
+
     #conference
     elif choice == "conference":
         if not key or not title or not author:
