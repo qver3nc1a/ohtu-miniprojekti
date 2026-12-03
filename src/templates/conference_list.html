@@ -53,6 +53,9 @@
             {% if conference.address %}
                 <p><strong>Osoite:</strong> {{ conference.address }}</p>
             {% endif %}
+            <p>
+                <a action="/remove/conference/{{ conference.id }}"><button type="button">Poista viite</button></a>
+            </p>
         </article>
     {% else %}
         <p>Konferensseja ei ole vielä lisätty.</p>
