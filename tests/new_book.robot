@@ -19,7 +19,7 @@ Each Required Field Must Be Filled
 
 Submission Should Fail If Year Is Negative
     Go To  ${NEW_BOOK_URL}
-    Fill Field  key  test
+    Fill Field  key  new_book_test
     Fill Field  author  John Smith
     Fill Field  title  Paper Title
     Fill Field  publisher  Publisher Name
@@ -30,7 +30,7 @@ Submission Should Fail If Year Is Negative
 
 Submission Should Fail If Year Is In The Future
     Go To  ${NEW_BOOK_URL}
-    Fill Field  key  test
+    Fill Field  key  new_book_test
     Fill Field  author  John Smith
     Fill Field  title  Paper Title
     Fill Field  publisher  Publisher Name

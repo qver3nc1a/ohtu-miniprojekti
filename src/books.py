@@ -16,3 +16,13 @@ def get_books():
     sql = """SELECT id, key, author, title, publisher, year, address
              FROM books"""
     return db.query(sql)
+
+def get_book_by_id(book_id):
+    sql = """SELECT id, key, author, title, publisher, year, address
+             FROM books 
+             WHERE id = ?"""
+    return db.query(sql, [book_id])
+
+def delete_book(book_id):
+    sql = "DELETE FROM books WHERE id = ?"
+    db.execute(sql, [book_id])

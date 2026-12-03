@@ -44,3 +44,7 @@ def create_file(paper_ids=None, book_ids=None):
         references += "}\n\n"
 
     return references
+
+def remove_reference(reference_id):
+    pass
+

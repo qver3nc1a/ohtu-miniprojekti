@@ -1,15 +1,16 @@
+from pydoc import doc
 from flask import Flask, render_template, request, redirect, Response
 from src.database import create_tables
-from src.papers import add_paper, get_papers
-from src.books import add_book, get_books
-from src.conference import add_conference, get_conferences
+from src.papers import add_paper, get_papers, get_paper_by_id, delete_paper
+from src.books import add_book, get_books, get_book_by_id, delete_book
+from src.conference import add_conference, get_conferences, get_conference_by_id, delete_conference
 from src.references import create_file
 from src.search import search_references
 
 app = Flask(__name__)
 create_tables()
 
-
+# Etusivu, jossa on hakukenttä ja tulokset
 @app.route("/")
 def index():
     search_term = request.args.get("search", "").strip()
@@ -31,7 +32,7 @@ def index():
 def references_menu():
     return render_template("references_menu.html")
 
-
+# Viitteiden listaus
 @app.route("/references")
 def references():
     papers = get_papers()
@@ -54,6 +55,7 @@ def conferences():
     conferences = get_conferences()
     return render_template("conference_list.html", conferences=conferences)
 
+#Uuden viitteen lisääminen
 @app.route("/new_paper")
 def new_paper():
     return render_template("new_reference.html", selected_type="paper")
@@ -97,7 +99,8 @@ def add_new_reference():
             return render_template(
                 "new_paper.html",
                 error="Viiteavain, tekijä, otsikko, julkaisu ja julkaisuvuosi ovat pakollisia",
-                form=request.form
+                form=request.form,
+                selected_type="paper"
             )
         try:
             year = int(year)
@@ -109,19 +112,22 @@ def add_new_reference():
             return render_template(
                 "new_reference.html",
                 error="Vuoden, vuosikerran ja numeron täytyy olla numeroita",
-                form=request.form
+                form=request.form,
+                selected_type="paper"
             )
         if year < 0:
             return render_template(
                 "new_reference.html",
                 error="Vuosi ei voi olla negatiivinen",
-                form=request.form
+                form=request.form,
+                selected_type="paper"
             )
         if year > 2026:
             return render_template(
                 "new_reference.html",
                 error="Vuosi ei voi olla tulevaisuudessa",
-                form=request.form
+                form=request.form,
+                selected_type="paper"
             )
 
         add_paper(
@@ -141,7 +147,8 @@ def add_new_reference():
             return render_template(
                 "new_book.html",
                 error="Viiteavain, otsikko, kirjoittaja ja julkaisuvuosi ovat pakollisia",
-                form=request.form
+                form=request.form,
+                selected_type="book"
             )
         try:
             year = int(year)
@@ -149,19 +156,22 @@ def add_new_reference():
             return render_template(
                 "new_reference.html",
                 error="Vuoden täytyy olla numero",
-                form=request.form
+                form=request.form,
+                selected_type="book"
             )
         if year < 0:
             return render_template(
                 "new_reference.html",
                 error="Vuosi ei voi olla negatiivinen",
-                form=request.form
+                form=request.form,
+                selected_type="book"
             )
         if year > 2026:
             return render_template(
                 "new_reference.html",
                 error="Vuosi ei voi olla tulevaisuudessa",
-                form=request.form
+                form=request.form,
+                selected_type="book"
             )
 
         add_book(
@@ -179,7 +189,8 @@ def add_new_reference():
             return render_template(
                 "new_conference.html",
                 error="Viiteavain, otsikko ja kirjoittaja ovat pakollisia",
-                form=request.form
+                form=request.form,
+                selected_type="conference"
             )
         if year:
             try:
@@ -188,19 +199,22 @@ def add_new_reference():
                 return render_template(
                     "new_reference.html",
                     error="Vuoden täytyy olla numero",
-                    form=request.form
+                    form=request.form,
+                    selected_type="conference"
                 )
             if year < 0:
                 return render_template(
                     "new_reference.html",
                     error="Vuosi ei voi olla negatiivinen",
-                    form=request.form
+                    form=request.form,
+                    selected_type="conference"
                 )
             if year > 2026:
                 return render_template(
                     "new_reference.html",
                     error="Vuosi ei voi olla tulevaisuudessa",
-                    form=request.form
+                    form=request.form,
+                    selected_type="conference"
                 )
 
         add_conference(
@@ -221,6 +235,64 @@ def add_new_reference():
             address
         )
     return redirect("/")
+
+@app.route("/remove/paper/<int:paper_id>", methods=["GET", "POST"])
+def remove_paper(paper_id):
+    # print()
+    # print(request.form)
+    # where = request.form
+    # print(where)
+    # if request.method == "POST":
+    #     print("where is reference_list")
+    #     if "reference_list" in where:
+    #         print("testi")
+    paper = get_paper_by_id(paper_id)
+
+    #Jostain syystä paper muuttuja on koko database, joten otetaan ensimmäinen rivi
+    #print(paper[0]["id"])
+    
+    if request.method == "GET":
+        return render_template("delete_confirmation.html", reference=paper[0]) 
+
+    if request.method == "POST":
+        print(request.form)
+        if "continue" in request.form:
+            delete_paper(paper[0]["id"])
+    #if something something:
+        # return redirect("/references")
+    return redirect("/papers")
+
+@app.route("/remove/conference/<int:conference_id>", methods=["GET", "POST"])
+def remove_conference(conference_id):
+
+    conference = get_conference_by_id(conference_id)
+
+    #print(conference[0]["id"])
+    
+    if request.method == "GET":
+        return render_template("delete_confirmation.html", reference=conference[0]) 
+
+    if request.method == "POST":
+        print(request.form)
+        if "continue" in request.form:
+            delete_conference(conference[0]["id"])
+    return redirect("/conferences")
+
+@app.route("/remove/book/<int:book_id>", methods=["GET", "POST"])
+def remove_book(book_id):
+
+    book = get_book_by_id(book_id)
+
+    #print(book[0]["id"])
+    
+    if request.method == "GET":
+        return render_template("delete_confirmation.html", reference=book[0]) 
+
+    if request.method == "POST":
+        print(request.form)
+        if "continue" in request.form:
+            delete_book(book[0]["id"])
+    return redirect("/books")
 
 @app.route("/bibtex")
 def bibtex():

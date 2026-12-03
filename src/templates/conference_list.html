@@ -58,7 +58,7 @@
                 <p><strong>Osoite:</strong> {{ conference.address }}</p>
             {% endif %}
             <p>
-                <a action="/remove/conference/{{ conference.id }}"><button type="button">Poista viite</button></a>
+                <a href="/remove/conference/{{ conference.id }}"><button type="button">Poista viite</button></a>
             </p>
         </article>
     {% else %}
