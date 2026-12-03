@@ -33,6 +33,9 @@
                 <input type="checkbox" name="selected_references" value="book:{{ book.id }}">
                 Valitse
             </label>
+            <p>
+                <a action="/remove/book/{{ book.id }}"><button type="button">Poista viite</button></a>
+            </p>
         </article>
     {% else %}
         <p>Kirjoja ei ole vielä lisätty.</p>

@@ -32,6 +32,46 @@
                 <p>Löydät kaikki lisäämäsi viitteet täältä</p>
             </a>
         </section>
+    <h1>Pookin viitteidenhallinta</h1>
+
+    <form method="get" action="/">
+        <input
+            type="text"
+            name="search"
+            placeholder="Hae tekijän, otsikon tai vuoden perusteella"
+            value="{{ search_term }}"
+        >
+        </p>
+        <button type="submit">Hae</button>
+    </form>
+
+    {% if search_term %}
+        <h2>Hakutulokset</h2>
+
+        {% if papers or books or conferences %}
+
+            {% for paper in papers %}
+                <h3>{{ paper.title }} (Artikkeli)</h3>
+                <p>Tekijä: {{ paper.author }}</p>
+                <p>Vuosi: {{ paper.year }}</p>
+            {% endfor %}
+
+            {% for book in books %}
+                <h3>{{ book.title }} (Kirja)</h3>
+                <p>Tekijä: {{ book.author }}</p>
+                <p>Vuosi: {{ book.year }}</p>
+            {% endfor %}
+
+            {% for conference in conferences %}
+                <h3>{{ conference.title }} (Konferenssi)</h3>
+                <p>Tekijä: {{ conference.author }}</p>
+                <p>Vuosi: {{ conference.year }}</p>
+            {% endfor %}
+
+        {% else %}
+            <p>Hakuehdoilla ei löytynyt viitteitä.</p>
+        {% endif %}
+    {% endif %}
 
         <section class="export-panel" aria-labelledby="export-heading">
             <div>
