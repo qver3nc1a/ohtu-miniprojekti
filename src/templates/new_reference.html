@@ -42,21 +42,29 @@
         .form-selector>label {
             display: inline-block;
             padding: 8px 16px;
-            background: #eeeeee;
+            background: #bd816f;
             cursor: pointer;
-            border-radius: 40px;
+            border-radius: 11px;   
+        }
+        .form-selector>label:hover {
+            border-color: #913d41; background: #913d41; transform: translateY(-1px);
         }
 
         #paper:checked+label,
         #book:checked+label,
         #conference:checked+label {
-        background: #007bff;
+        background: #C45E46;
         color: white;
         }
 
     </style>
+<!DOCTYPE html>
+<html lang="fi">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Uusi viite</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body>
     <p>
