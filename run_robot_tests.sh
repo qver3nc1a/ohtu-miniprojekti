@@ -20,7 +20,7 @@ done
 echo "Flask server is ready"
 
 # suoritetaan testit
-uv run robot --variable HEADLESS:true tests/new_paper.robot tests/paper_exists.robot
+uv run robot --variable HEADLESS:true tests/
 
 status=$?
 

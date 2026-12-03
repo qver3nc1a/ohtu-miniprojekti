@@ -90,3 +90,14 @@ def create_tables():
 
     connect.commit()
     connect.close()
+
+def reset_database():
+    connection = get_connection()
+    try:
+        for table in ("conferences", "books", "papers", "all_references"):
+            connection.execute(f"DROP TABLE IF EXISTS {table}")
+        connection.commit()
+    finally:
+        connection.close()
+
+    create_tables()
