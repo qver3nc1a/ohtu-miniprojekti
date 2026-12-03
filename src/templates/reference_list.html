@@ -14,8 +14,8 @@
 
     <h1>Tallennetut viitteet</h1>
 
-    <form method="post" action="/references.bib">
-        <button type="submit">Lataa valitut viitteet</button>
+    <form id="download" method="post" action="/references.bib"></form>
+        <button form="download" type="submit">Lataa valitut viitteet</button>
     {% if papers != [] %}
         <h2>Artikkelit</h2>
     {% endif %}
@@ -40,12 +40,13 @@
                 <p><strong>Sivut:</strong> {{ paper.pages }}</p> 
             {% endif %}
             <label>
-                <input type="checkbox" name="selected_references" value="paper:{{ paper.id }}">
+                <input form="download" type="checkbox" name="selected_references" value="paper:{{ paper.id }}">
                 Valitse
             </label>
-            <p>
-                <a action="/remove/paper/{{ paper.id }}"><button type="button">Poista viite</button></a>
-            </p>
+            <form action="/remove/paper/{{ paper.id }}" method="post">
+                <input type="hidden" value="references" name="route"/>
+                <input type="submit" value="Poista viite" />
+            </form>
         </article> 
     {% else %}
         <p>Artikkeleita ei ole vielä lisätty.</p>
@@ -69,17 +70,17 @@
                 <p><strong>Osoite:</strong> {{ book.address }}</p> 
             {% endif %}
             <label>
-                <input type="checkbox" name="selected_references" value="book:{{ book.id }}">
+                <input form="download" type="checkbox" name="selected_references" value="book:{{ book.id }}">
                 Valitse
             </label>
-            <p>
-                <a action="/remove/book/{{ book.id }}"><button type="button">Poista viite</button></a>
-            </p>
+            <form action="/remove/book/{{ book.id }}" method="post">
+                <input type="hidden" value="references" name="route"/>
+                <input type="submit" value="Poista viite" />
+            </form>
         </article> 
     {% else %} 
         <p>Kirjoja ei ole vielä lisätty.</p> 
     {% endfor %} 
-    </form>
 
     {% if conferences != [] %}
         <h2>Konferenssit</h2>
@@ -128,9 +129,10 @@
             {% if conference.address %}
                 <p><strong>Osoite:</strong> {{ conference.address }}</p>
             {% endif %}
-            <p>
-                <a action="/remove/conference/{{ conference.id }}"><button type="button">Poista viite</button></a>
-            </p>
+            <form action="/remove/conference/{{ conference.id }}" method="post">
+                <input type="hidden" value="references" name="route"/>
+                <input type="submit" value="Poista viite" />
+            </form>
         </article>
     {% else %}
         <p>Konferensseja ei ole vielä lisätty.</p>

@@ -16,3 +16,7 @@ def get_books():
     sql = """SELECT id, key, author, title, publisher, year, address
              FROM books"""
     return db.query(sql)
+
+def remove_book(book_id):
+    sql = "DELETE FROM books WHERE id = ?"
+    db.execute(sql, [book_id])
