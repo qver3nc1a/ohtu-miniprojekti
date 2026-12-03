@@ -1,11 +1,15 @@
 <!DOCTYPE html>
+<html lang="fi">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Tallennetut artikkelit</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body>
 
     <p>
-        <a href="/references-menu"><button type="button">Takaisin viitteisiin</button></a>
+        <a class="button button-secondary" href="/references-menu">Takaisin viitteisiin</a>
     </p>
 
     <h1>Tallennetut artikkelit</h1> 
@@ -35,6 +39,9 @@
                 <input type="checkbox" name="selected_references" value="paper:{{ paper.id }}">
                 Valitse
             </label>
+            <p>
+                <a action="/remove/paper/{{ paper.id }}"><button type="button">Poista viite</button></a>
+            </p>
         </article> 
     {% else %} 
         <p>Artikkeleita ei ole vielä lisätty.</p> 
