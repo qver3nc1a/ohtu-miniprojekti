@@ -62,3 +62,32 @@ def test_book_generates_bibtex():
         "    year = {2026},\n"
         "}\n\n"
     )
+
+def test_list_references_formats_output_and_filters_by_type():
+    reference = Row(
+        id=1,
+        ref_type="article",
+        key="sample",
+        author="John Smith",
+        title="A Sample Paper",
+        journal="Example Journal",
+        year=2007,
+    )
+
+    with patch.object(
+        references.db, "query", return_value=[reference]
+    ) as query:
+        result = references.list_references("article")
+
+    assert result == (
+        "@article{sample,\n"
+        "    author = {John Smith},\n"
+        "    title = {A Sample Paper},\n"
+        "    journal = {Example Journal},\n"
+        "    year = {2007},\n"
+        "}\n\n"
+    )
+    query.assert_called_once_with(
+        "SELECT * FROM all_references WHERE ref_type = ?",
+        ("article",),
+    )
