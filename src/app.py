@@ -1,9 +1,9 @@
 from flask import Flask, render_template, request, redirect, Response
 from flask import abort
 from src.database import create_tables, reset_database
-from src.papers import add_paper, get_papers
-from src.books import add_book, get_books
-from src.conference import add_conference, get_conferences
+from src.papers import add_paper, get_papers, remove_paper
+from src.books import add_book, get_books, remove_book
+from src.conference import add_conference, get_conferences, remove_conference
 from src.references import create_file
 from src.search import search_references
 
@@ -279,6 +279,20 @@ def create_bibtex_file():
 def reset_database_route():
     reset_database()
     return redirect("/")
+
+@app.route("/remove/<string:reference_type>/<int:reference_id>", methods=["POST"])
+def remove_reference(reference_type, reference_id):
+    route = request.form.get("route")
+
+    if request.method == "POST":
+        if reference_type == "paper":
+            remove_paper(reference_id)
+        elif reference_type == "book":
+            remove_book(reference_id)
+        elif reference_type == "conference":
+            remove_conference(reference_id)
+
+    return redirect(f"/{route}")
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5001)

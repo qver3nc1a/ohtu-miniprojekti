@@ -14,8 +14,8 @@
 
     <h1>Tallennetut kirjat</h1>
 
-    <form method="post" action="/references.bib">
-        <button type="submit">Lataa valitut viitteet</button>
+    <form id="download" method="post" action="/references.bib"></form>
+        <button form="download" type="submit">Lataa valitut viitteet</button>
     {% for book in books %}
         <article>
             <h2>{{ book.title }}</h2>
@@ -30,18 +30,17 @@
                 <p><strong>Osoite:</strong> {{ book.address }}</p>
             {% endif %}
             <label>
-                <input type="checkbox" name="selected_references" value="book:{{ book.id }}">
+                <input form="download" type="checkbox" name="selected_references" value="book:{{ book.id }}">
                 Valitse
             </label>
-            <p>
-                <a action="/remove/book/{{ book.id }}"><button type="button">Poista viite</button></a>
-            </p>
+            <form action="/remove/book/{{ book.id }}" method="post">
+                <input type="hidden" value="books" name="route"/>
+                <input type="submit" value="Poista viite" />
+            </form>
         </article>
     {% else %}
         <p>Kirjoja ei ole vielä lisätty.</p>
     {% endfor %}
-
-    </form>
 
 </body>
 </html>
