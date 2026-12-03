@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request, redirect, Response
-from src.database import create_tables
+from flask import abort
+from src.database import create_tables, reset_database
 from src.papers import add_paper, get_papers
 from src.books import add_book, get_books
 from src.conference import add_conference, get_conferences
@@ -273,6 +274,11 @@ def create_bibtex_file():
         mimetype="application/x-bibtex",
         headers={"Content-Disposition": "attachment; filename=references.bib"}
     )
-  
+
+@app.route("/reset-database", methods=["GET"])
+def reset_database_route():
+    reset_database()
+    return redirect("/")
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5001)
