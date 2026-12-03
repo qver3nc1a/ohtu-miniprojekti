@@ -3,10 +3,35 @@
 <html lang="fi">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Pookin viitteidenhallinta</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body>
+    <main>
+        <header class="hero">
+            <span class="eyebrow">Pookin viitteidenhallinta</span>
+            <h1>Tallenna viitteet ja lataa valmis viitetiedosto!</h1>
+        </header>
 
+        <section class="action-grid" aria-label="Viitteiden hallinta">
+            <a class="action-card" href="/new_paper">
+                <span class="card-number">01</span>
+                <h2>Lisää artikkeli</h2>
+            </a>
+            <a class="action-card" href="/new_book">
+                <span class="card-number">02</span>
+                <h2>Lisää kirja</h2>
+            </a>
+            <a class="action-card" href="/new_conference">
+                <span class="card-number">03</span>
+                <h2>Lisää konferenssi</h2>
+            </a>
+            <a class="action-card" href="/references-menu">
+                <h2>Selaa viitteitä</h2>
+                <p>Löydät kaikki lisäämäsi viitteet täältä</p>
+            </a>
+        </section>
     <h1>Pookin viitteidenhallinta</h1>
 
     <form method="get" action="/">
@@ -16,6 +41,7 @@
             placeholder="Hae tekijän, otsikon tai vuoden perusteella"
             value="{{ search_term }}"
         >
+        </p>
         <button type="submit">Hae</button>
     </form>
 
@@ -47,27 +73,16 @@
         {% endif %}
     {% endif %}
 
-
-    <p>
-        <a href="/new_paper"><button type="button">Lisää uusi artikkeli</button></a>
-    </p>
-    <p>
-        <a href="/new_book"><button type="button">Lisää uusi kirja</button></a>
-    </p>
-    <p>
-        <a href="/new_conference"><button type="button">Lisää uusi konferenssi</button></a>
-    </p>
-    <p>
-        <a href="/references-menu"><button type="button">Näytä tallennetut viitteet</button></a>
-    </p>
-
-    <p>
-        <a href="/bibtex"><button type="button">Näytä viitteet bibtex muodossa</button></a>
-    </p>
-
-    <p>
-        <a href="/references.bib">Lataa viitetiedosto</a>
-    </p>
-
+        <section class="export-panel" aria-labelledby="export-heading">
+            <div>
+                <h2 id="export-heading">BibTeX viitetiedoston lataaminen</h2>
+                <p>Lataa viitteet .bib-tiedostona</p>
+            </div>
+            <div class="export-actions">
+                <a class="button" href="/bibtex">Tarkista BibTeX</a>
+                <a href="/references.bib">Lataa .bib-tiedosto</a>
+            </div>
+        </section>
+    </main>
 </body>
 </html>
