@@ -13,7 +13,7 @@ Reference Should Be Found With Search
     Fill Field  title  Robot Search Test
     Fill Field  journal  Test Journal
     Fill Field  year  2020
-    Click  css=button[type="submit"]
+    Click  css=button[value="paper"]
 
     Go To  ${HOME_URL}
     Fill Field  search  Robot Search Test

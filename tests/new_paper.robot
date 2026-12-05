@@ -9,7 +9,7 @@ Suite Teardown   Close Browser
 New Paper Page Should Be Open
     Go To  ${SERVER}
     Click  css=a[href="/new_paper"]
-    New Papers Page Should Be Open
+    New Reference Page Should Be Open
 
 Each Required Field Must Be Filled
     [Template]    Submission Is Blocked When Required Field Is Empty
@@ -27,7 +27,7 @@ Submission Should Fail If Year Is Negative
     Fill Field  volume   2
     Fill Field  number   1
     Fill Field  pages   1-4
-    Click  css=button[type="submit"]
+    Click  css=button[value="paper"]
     Submission Should Fail With Message  Vuosi ei voi olla negatiivinen
 Submission Should Fail If Year Is In The Future
     Go To  ${NEW_PAPER_URL}
@@ -39,7 +39,7 @@ Submission Should Fail If Year Is In The Future
     Fill Field  volume   2
     Fill Field  number   1
     Fill Field  pages   1-4
-    Click  css=button[type="submit"]
+    Click  css=button[value="paper"]
     Submission Should Fail With Message  Vuosi ei voi olla tulevaisuudessa
 
 Year Volume And Number Use Numeric Inputs
@@ -84,7 +84,7 @@ Submission Is Blocked When Required Field Is Empty
         Fill Field  pages   1-4
     END
 
-    Click    css=button[type="submit"]
+    Click    css=button[value="paper"]
     Get Url    ==    ${NEW_PAPER_URL}
 
 Field Should Be Set As A Number Input
