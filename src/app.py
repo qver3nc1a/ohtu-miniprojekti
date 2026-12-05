@@ -24,6 +24,10 @@ def index():
         papers = [ref for ref in references if ref["type"] == "paper"]
         books = [ref for ref in references if ref["type"] == "book"]
         conferences = [ref for ref in references if ref["type"] == "conference"]
+    else:
+        papers = get_papers()
+        books = get_books()
+        conferences = get_conferences()
 
     return render_template("index.html", papers=papers, books=books, conferences=conferences, search_term=search_term)
 
