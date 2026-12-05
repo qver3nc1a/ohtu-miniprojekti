@@ -9,7 +9,7 @@ Suite Teardown   Close Browser
 New Book Page Should Be Open
     Go To  ${SERVER}
     Click  css=a[href="/new_book"]
-    New Books Page Should Be Open
+    New Reference Page Should Be Open
 
 Each Required Field Must Be Filled
     [Template]    Submission Is Blocked When Required Field Is Empty
@@ -25,7 +25,7 @@ Submission Should Fail If Year Is Negative
     Fill Field  publisher  Publisher Name
     Fill Field  address  Address Name
     Fill Field  year   -42
-    Click  css=button[type="submit"]
+    Click  css=button[value="book"]
     Submission Should Fail With Message  Vuosi ei voi olla negatiivinen
 
 Submission Should Fail If Year Is In The Future
@@ -36,7 +36,7 @@ Submission Should Fail If Year Is In The Future
     Fill Field  publisher  Publisher Name
     Fill Field  address  Address Name
     Fill Field  year   2027
-    Click  css=button[type="submit"]
+    Click  css=button[value="book"]
     Submission Should Fail With Message  Vuosi ei voi olla tulevaisuudessa
 
 Year Uses Numeric Input
@@ -73,7 +73,7 @@ Submission Is Blocked When Required Field Is Empty
         Fill Field  address  Address Name
     END
 
-    Click    css=button[type="submit"]
+    Click    css=button[value="book"]
     Get Url    ==    ${NEW_BOOK_URL}
 
 Field Should Be Set As A Number Input

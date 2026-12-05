@@ -9,6 +9,8 @@ ${NEW_PAPER_URL}  http://${SERVER}/new_paper
 ${NEW_BOOK_URL}  http://${SERVER}/new_book
 ${NEW_CONFERENCE_URL}  http://${SERVER}/new_conference
 ${PAPERS_URL}  http://${SERVER}/papers
+${BOOKS_URL}  http://${SERVER}/books
+${CONFERENCE_URL}  http://${SERVER}/conferences
 ${RESET_URL}  http://${SERVER}/reset_db
 ${BROWSER}    chromium
 ${HEADLESS}   false
@@ -23,8 +25,8 @@ Open And Configure Browser
     New Context
     New Page  about:blank
 
-New Papers Page Should Be Open
-    Get Title  ==  Uusi artikkeli
+New Reference Page Should Be Open
+    Get Title  ==  Uusi viite
 
 New Books Page Should Be Open
     Get Title  ==  Uusi kirja
