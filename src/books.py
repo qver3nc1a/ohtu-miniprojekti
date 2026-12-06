@@ -20,3 +20,10 @@ def get_books():
 def remove_book(book_id):
     sql = "DELETE FROM books WHERE id = ?"
     db.execute(sql, [book_id])
+
+def get_book(book_id):
+    sql = """SELECT id, key, author, title, publisher, year, address
+             FROM books
+             WHERE id = ?"""
+    result = db.query(sql, [book_id])
+    return result[0] if result else None
