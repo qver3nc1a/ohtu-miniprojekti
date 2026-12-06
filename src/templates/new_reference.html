@@ -8,10 +8,28 @@
         };
 
         function updateRequiredFields() {
-            const type = form.querySelector('input[name="choice"]:checked').value;
+            // const type = form.querySelector('input[name="choice"]:checked').value;
+
+            // form.querySelectorAll('input[name]:not([type="radio"])').forEach(input => {
+            //     input.required = requiredByType[type].includes(input.name);
+            // });
+
+            const selectedType = form.querySelector('input[name="choice"]:checked');
+            const type = selectedType?.value;
 
             form.querySelectorAll('input[name]:not([type="radio"])').forEach(input => {
-                input.required = requiredByType[type].includes(input.name);
+                const isRequired = type
+                    ? requiredByType[type].includes(input.name)
+                    : false;
+
+                input.required = isRequired;
+
+                const marker = form.querySelector(
+                    `[data-required-marker="${input.name}"]`
+                );
+                if (marker) {
+                    marker.hidden = !isRequired;
+                }
             });
         }
 
@@ -75,7 +93,7 @@
     {% if error %}
         <p style="color: red;">{{ error }}</p>
     {% endif %}
-
+     <p class="required-note"><span class="required-marker" aria-hidden="true">*</span> Pakolliset kentät</p>
     <form action="/add_reference" method="post">
         <div class="form-selector">
             <!-- 1. Option Radio Buttons -->
@@ -92,29 +110,36 @@
             <!-- 2. Form Fields (Tagged with the options that reveal them) -->
             <div class="field show-paper show-book show-conference">
                 <p>
-                    <label for="key">Viiteavain:</label>
+                    <label for="key">Viiteavain: <span class="required-marker" data-required-marker="key" aria-hidden="true" hidden>*</span></label>
                     <input type="text" name="key" value="{{ form.key if form else '' }}">
                 </p>
             </div>
 
             <div class="field show-paper show-book show-conference">
                 <p>
-                    <label for="title">Otsikko:</label>
+                    <label for="title">Otsikko: <span class="required-marker" data-required-marker="title" aria-hidden="true" hidden>*</span></label>
                     <input type="text" name="title" value="{{ form.title if form else '' }}">
                 </p>
             </div>
 
             <div class="field show-paper show-book show-conference">
                 <p>
-                    <label for="author">Tekijä:</label>
+                    <label for="author">Tekijä: <span class="required-marker" data-required-marker="author" aria-hidden="true" hidden>*</span></label>
                     <input type="text" name="author" value="{{ form.author if form else '' }}">
                 </p>
             </div>
             
             <div class="field show-paper show-book show-conference">
                 <p>
-                    <label for="year">Vuosi:</label>
+                    <label for="year">Vuosi: <span class="required-marker" data-required-marker="year" aria-hidden="true" hidden>*</span></label>
                     <input type="number" name="year" value="{{ form.year if form else '' }}">
+                </p>
+            </div>
+
+            <div class="field show-paper">
+                <p>
+                    <label for="journal">Julkaisu: <span class="required-marker" data-required-marker="journal" aria-hidden="true" hidden>*</span></label>
+                    <input type="text" name="journal" value="{{ form.journal if form else '' }}">
                 </p>
             </div>
 
@@ -202,13 +227,6 @@
                 </p>
             </div>
 
-            <div class="field show-paper">
-                <p>
-                    <label for="journal">Julkaisu:</label>
-                    <input type="text" name="journal" value="{{ form.journal if form else '' }}">
-                </p>
-            </div>
-            
             <!-- Lähetyspainikkeet -->
             <div class="field show-paper">
                 <button type="submit" value="paper">Lisää artikkeli</button>

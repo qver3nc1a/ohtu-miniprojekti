@@ -1,0 +1,31 @@
+<section class="filter-dialog-content">
+    <dialog id="filter-config" class="filter-dialog" closedby="any" draggable >
+        <body>
+
+            <h2 id="filter-config-title">Suodatus</h2>
+
+            <form id="filter-form" method="get" action="/">
+                <label for="aakkos-jarjestys"> aakkos jarjestys </label>
+                <select name="aakkos-jarjestys" id="aakkos-jarjestys">
+                    <optgroup>
+                        <option value="A">A-Ö</option>
+                        <option value="Ö">Ö-A</option>
+                    </optgroup>
+                </select>
+                </p>
+                <label for="filter-author">Tekijä:</label>
+                <input type="text" id="filter-author" name="author" value="{{ filter_author }}">
+
+                <label for="filter-year">Vuosi:</label>
+                <input type="text" id="filter-year" name="year" value="{{ filter_year }}">
+
+                <div class="filter-dialog-actions">
+                    <button type="submit">Suodata</button>
+                    <button type="button" id="filter-close" class="button-secondary" data-cancel-filter>Peruuta</button>
+                </div>
+            </form>
+        </body>
+
+    </dialog>
+</section>
+<script src="{{ url_for('static', filename='filter_pop_up.js') }}"></script>

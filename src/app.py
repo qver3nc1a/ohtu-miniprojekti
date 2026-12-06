@@ -227,6 +227,16 @@ def add_new_reference():
         )
     return redirect("/")
 
+@app.route("/remove_references", methods=["POST"])
+def remove_references():
+    if request.method == "POST":
+        selected_references = request.form.getlist("selected_references")
+        return selected_references
+    # reference_id = request.form.get("reference_id")
+    # if reference_id:
+    #     delete_reference(reference_id)
+    # return redirect("/")
+
 @app.route("/bibtex")
 def bibtex():
     papers = get_papers()
@@ -238,6 +248,8 @@ def create_bibtex_file():
     if request.method == "POST":
         selected_references = request.form.getlist("selected_references")
 
+        return selected_references # poista
+    
         if not selected_references:
             return "Ei valittuja viitteitä.", 400
 
@@ -276,9 +288,11 @@ def reset_database_route():
 
 @app.route("/remove/<string:reference_type>/<int:reference_id>", methods=["POST"])
 def remove_reference(reference_type, reference_id):
-    route = request.form.get("route")
+    #route = request.form.get("route")
 
     if request.method == "POST":
+        return str(f"{reference_type} {reference_id}") # poista
+    
         if reference_type == "paper":
             remove_paper(reference_id)
         elif reference_type == "book":
@@ -286,7 +300,7 @@ def remove_reference(reference_type, reference_id):
         elif reference_type == "conference":
             remove_conference(reference_id)
 
-    return redirect(f"/{route}")
+    return redirect(f"/") #(f"/{route}")
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5001)

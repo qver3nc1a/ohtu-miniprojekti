@@ -1,37 +1,23 @@
-
 <!DOCTYPE html>
 <html lang="fi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Pookin viitteidenhallinta</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
+
 <body>
     <main>
+
         <header class="hero">
             <span class="eyebrow">Pookin viitteidenhallinta</span>
             <h1>Tallenna viitteet ja lataa valmis viitetiedosto!</h1>
         </header>
 
-        <section class="action-grid" aria-label="Viitteiden hallinta">
-            <a class="action-card" href="/new_paper">
-                <span class="card-number">01</span>
-                <h2>Lisää artikkeli</h2>
-            </a>
-            <a class="action-card" href="/new_book">
-                <span class="card-number">02</span>
-                <h2>Lisää kirja</h2>
-            </a>
-            <a class="action-card" href="/new_conference">
-                <span class="card-number">03</span>
-                <h2>Lisää konferenssi</h2>
-            </a>
-            <a class="action-card" href="/references-menu">
-                <h2>Selaa viitteitä</h2>
-                <p>Löydät kaikki lisäämäsi viitteet täältä</p>
-            </a>
-        </section>
+        {% include "_action_cards.html" %}
+
         <h1>Pookin viitteidenhallinta</h1>
 
         <section class="export-panel" aria-labelledby="export-heading">
@@ -44,32 +30,37 @@
                 <a href="/references.bib">Lataa .bib-tiedosto</a>
             </div>
         </section>
+
+        </p>
+        <div>
+            <form id="select" method="post">
+                <button form="select" type="submit" formaction="/references.bib">Lataa valitut viitteet</button>
+
+                <button form="select" type="submit" formaction="/remove_references">Poista valitut viitteet</button>
+            </form>
+        </div>
         </p>
 
-        <form method="get" action="/">
-            <input
-                type="text"
-                name="search"
-                placeholder="Hae tekijän, otsikon tai vuoden perusteella"
-                value="{{ search_term }}"
-            >
+        <form id="search" method="get" action="/">
+            <input type="text" name="search" placeholder="Hae tekijän, otsikon tai vuoden perusteella"
+                value="{{ search_term }}">
             </p>
-            <button type="submit">Hae</button>
+            <button form="filter-form" id="filter-open">Avaa suodatus ikkuna</button>
+            {% include "_filter_pop_up.html" %}
+            <button form="search" type="submit">Hae</button>
             </p>
         </form>
 
-        
-
         {% if search_term %}
-            <h2>Hakutulokset</h2>
-            {% include "_search_list.html" %}
-            
+        <h2>Hakutulokset</h2>
         {% else %}
-            <h2>Kaikki viitteet</h2>    
-            {% include "_reference_list.html" %}
-            
+        <h2>Kaikki viitteet</h2>
         {% endif %}
-    
+
+        {% include "_list_search.html" %}
+
+        {% include "_delete_confirmation.html" %}
     </main>
 </body>
+
 </html>
