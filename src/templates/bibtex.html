@@ -16,6 +16,10 @@
 
     <form method="post" action="/references.bib">
         <button type="submit">Lataa valitut viitteet</button>
+        <label>
+            <input type="checkbox" id="select-all">
+            Valitse kaikki
+        </label>
 
         {% for paper in papers %}
             <article class="bibtex-entry">
@@ -69,6 +73,19 @@
         {% endfor %}
 
     </form>
+
+    <script>
+        const selectAll = document.querySelector("#select-all");
+        const references = document.querySelectorAll(
+            'input[name="selected_references"]'
+        );
+
+        selectAll.addEventListener("change", () => {
+            references.forEach((checkbox) => {
+                checkbox.checked = selectAll.checked;
+            });
+        });
+    </script>
 
 </body>
 </html>
