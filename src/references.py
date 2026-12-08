@@ -1,5 +1,6 @@
 from src.papers import get_papers
 from src.books import get_books
+from src.conference import get_conferences
 from src import db
 
 def list_references(type=None):
@@ -20,9 +21,10 @@ def list_references(type=None):
 
     return references
 
-def create_file(paper_ids=None, book_ids=None):
+def create_file(paper_ids=None, book_ids=None, conference_ids=None):
     papers = get_papers()
     books = get_books()
+    conferences = get_conferences()
     references = ""
 
     for paper in papers:
@@ -41,6 +43,15 @@ def create_file(paper_ids=None, book_ids=None):
         for value in book.keys()[2:]:
             if book[value]:
                 references += f"    {value} = {{{book[value]}}},\n"
+        references += "}\n\n"
+
+    for conference in conferences:
+        if conference_ids is not None and conference["id"] not in conference_ids:
+            continue
+        references += f"@conference{{{conference['key']},\n"
+        for value in conference.keys()[2:]:
+            if conference[value]:
+                references += f"    {value} = {{{conference[value]}}},\n"
         references += "}\n\n"
 
     return references
