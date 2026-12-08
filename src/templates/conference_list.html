@@ -16,7 +16,11 @@
 
     {% for conference in conferences %}
         <article>
-            <h2>{{ conference.title }}</h2>
+            <h2>
+                <a href="{{ url_for('show_reference', reference_type='conference', reference_id=conference.id) }}">
+                    {{ conference.title }}
+                </a>
+            </h2>
 
             <p><strong>Tekijä:</strong> {{ conference.author }}</p>
             <p><strong>Otsikko:</strong> {{ conference.title }}</p>

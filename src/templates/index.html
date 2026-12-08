@@ -59,6 +59,9 @@
                 </h3>
                 <p>Tekijä: {{ paper.author }}</p>
                 <p>Vuosi: {{ paper.year }}</p>
+                {% if paper.tags %}
+                    <p>Tagit: {{ paper.tags}}</p>
+                {% endif %}
             {% endfor %}
 
             {% for book in books %}
@@ -70,6 +73,9 @@
                 </h3>
                 <p>Tekijä: {{ book.author }}</p>
                 <p>Vuosi: {{ book.year }}</p>
+                {% if book.tags %}
+                    <p>Tagit: {{ book.tags}}</p>
+                {% endif %}
             {% endfor %}
 
             {% for conference in conferences %}
@@ -81,6 +87,9 @@
                 </h3>
                 <p>Tekijä: {{ conference.author }}</p>
                 <p>Vuosi: {{ conference.year }}</p>
+                {% if conference.tags %}
+                    <p>Tagit: {{ conference.tags}}</p>
+                {% endif %}
             {% endfor %}
 
         {% else %}

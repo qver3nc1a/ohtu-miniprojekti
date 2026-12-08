@@ -18,7 +18,11 @@
         <button form="download" type="submit">Lataa valitut viitteet</button>
     {% for paper in papers %}
         <article> 
-            <h2>{{ paper.title }}</h2> 
+            <h2>
+                <a href="{{ url_for('show_reference', reference_type='paper', reference_id=paper.id) }}">
+                    {{ paper.title }}
+                </a>
+            </h2> 
 
             <p><strong>Tekijä:</strong> {{ paper.author }}</p> 
             <p><strong>Vuosi:</strong> {{ paper.year }}</p> 
