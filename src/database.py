@@ -88,6 +88,29 @@ def create_tables():
         );
     """)
 
+
+    # Luo tägit
+    connect.execute("""
+        CREATE TABLE IF NOT EXISTS tags (
+            id INTEGER PRIMARY KEY,
+            name TEXT NOT NULL UNIQUE
+        );
+    """)
+
+
+    # Yhdistää tägit viitteisiin
+    connect.execute("""
+        CREATE TABLE IF NOT EXISTS reference_tags (
+            id INTEGER PRIMARY KEY,
+            reference_type TEXT NOT NULL,
+            reference_id INTEGER NOT NULL,
+            tag_id INTEGER NOT NULL,
+            FOREIGN KEY (tag_id) REFERENCES tags(id),
+            UNIQUE (reference_type, reference_id, tag_id)
+        );
+    """)
+
+
     connect.commit()
     connect.close()
 

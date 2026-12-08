@@ -6,6 +6,7 @@ from src.books import add_book, get_books, get_book, remove_book
 from src.conference import add_conference, get_conferences, get_conference, remove_conference
 from src.references import create_file
 from src.search import search_references
+from src.tags import add_tag_to_reference, get_reference_tags
 
 app = Flask(__name__)
 create_tables()
@@ -71,6 +72,8 @@ def new_conference():
 def add_new_reference():
     #paper ja yhteiset kentät
     choice = request.form["choice"].strip()
+    tag_names = request.form.get("tag_names", "").split(",")
+    tag_names = [tag.strip() for tag in tag_names if tag.strip()]
     key = request.form["key"].strip()
     author = request.form["author"].strip()
     title = request.form["title"].strip()
@@ -125,7 +128,7 @@ def add_new_reference():
                 form=request.form
             )
 
-        add_paper(
+        reference_id=add_paper(
             key,
             author,
             title,
@@ -135,6 +138,9 @@ def add_new_reference():
             number,
             pages,
         )
+
+        for tag_name in tag_names:
+            add_tag_to_reference("paper", reference_id, tag_name)
 
     #book
     elif choice == "book":
@@ -165,7 +171,7 @@ def add_new_reference():
                 form=request.form
             )
 
-        add_book(
+        reference_id=add_book(
             key,
             author,
             title,
@@ -173,6 +179,9 @@ def add_new_reference():
             year,
             address,
         )
+
+        for tag_name in tag_names:
+            add_tag_to_reference("book", reference_id, tag_name)
 
     #conference
     elif choice == "conference":
@@ -204,7 +213,7 @@ def add_new_reference():
                     form=request.form
                 )
 
-        add_conference(
+        reference_id=add_conference(
             key,
             author,
             title,
@@ -221,6 +230,9 @@ def add_new_reference():
             publisher,
             address
         )
+        for tag_name in tag_names:
+            add_tag_to_reference("conference", reference_id, tag_name)
+
     return redirect("/")
 
 @app.route("/bibtex")
@@ -299,7 +311,10 @@ def show_reference(reference_type, reference_id):
     if reference is None:
         abort(404)
 
-    return render_template("reference.html", reference=reference, reference_type=reference_type)
+    tags = get_reference_tags(reference_type, reference_id)
+
+    return render_template("reference.html", reference=reference, reference_type=reference_type, tags=tags)
+
 
 
 if __name__ == "__main__":
