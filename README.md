@@ -10,7 +10,6 @@
 ## Käynnistys
 
 Sovellus toimii [OKD-klusterilla](https://route-ohjelmistotuotanto-lahiopetus-2026-21.ext.okd-cs-test-0.k8s.cs.helsinki.fi/)
-(Täytyy olla Eduroamissa)
 
 # Codecov
 [![codecov](https://codecov.io/gh/qver3nc1a/ohtu-miniprojekti/graph/badge.svg?token=OI5MMO7U75)](https://codecov.io/gh/qver3nc1a/ohtu-miniprojekti)
