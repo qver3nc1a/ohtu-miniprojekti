@@ -18,3 +18,11 @@ def get_conferences():
 def remove_conference(conference_id):
     sql = "DELETE FROM conferences WHERE id = ?"
     db.execute(sql, [conference_id])
+
+def get_conference(conference_id):
+    sql = """SELECT id, key, author, title, booktitle, year, month, editor,
+                    volume, number, series, pages, organization, note, publisher, address
+             FROM conferences
+             WHERE id = ?"""
+    result = db.query(sql, [conference_id])
+    return result[0] if result else None

@@ -51,19 +51,34 @@
         {% if papers or books or conferences %}
 
             {% for paper in papers %}
-                <h3>{{ paper.title }} (Artikkeli)</h3>
+                <h3>
+                    <a href="{{ url_for('show_reference', reference_type='paper', reference_id=paper.id) }}">
+                        {{ paper.title }}
+                    </a>
+                    (Artikkeli)
+                </h3>
                 <p>Tekijä: {{ paper.author }}</p>
                 <p>Vuosi: {{ paper.year }}</p>
             {% endfor %}
 
             {% for book in books %}
-                <h3>{{ book.title }} (Kirja)</h3>
+                <h3>
+                    <a href="{{ url_for('show_reference', reference_type='book', reference_id=book.id) }}">
+                        {{ book.title }}
+                    </a>
+                    (Kirja)
+                </h3>
                 <p>Tekijä: {{ book.author }}</p>
                 <p>Vuosi: {{ book.year }}</p>
             {% endfor %}
 
             {% for conference in conferences %}
-                <h3>{{ conference.title }} (Konferenssi)</h3>
+                <h3>
+                    <a href="{{ url_for('show_reference', reference_type='conference', reference_id=conference.id) }}">
+                        {{ conference.title }}
+                    </a>
+                    (Konferenssi)
+                </h3>
                 <p>Tekijä: {{ conference.author }}</p>
                 <p>Vuosi: {{ conference.year }}</p>
             {% endfor %}

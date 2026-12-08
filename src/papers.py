@@ -18,3 +18,10 @@ def get_papers():
 def remove_paper(paper_id):
     sql = "DELETE FROM papers WHERE id = ?"
     db.execute(sql, [paper_id])
+
+def get_paper(paper_id):
+    sql = """SELECT id, key, author, title, journal, year, volume, number, pages
+             FROM papers
+             WHERE id = ?"""
+    result = db.query(sql, [paper_id])
+    return result[0] if result else None
