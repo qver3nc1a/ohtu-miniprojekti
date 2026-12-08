@@ -36,3 +36,11 @@ New Conference Page Should Be Open
 
 Reset Database
     Go To  ${RESET_URL}
+
+Check All Checkbox Should Check All Checkboxes
+    Get Element Count    css=input[name="selected_references"]    >    0
+    ${checkboxes}=    Get Elements    css=input[name="selected_references"]
+    Check Checkbox    css=#select-all
+    FOR    ${checkbox}    IN    @{checkboxes}
+        Get Checkbox State    ${checkbox}    ==    checked
+    END
