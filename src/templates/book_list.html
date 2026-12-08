@@ -18,7 +18,11 @@
         <button form="download" type="submit">Lataa valitut viitteet</button>
     {% for book in books %}
         <article>
-            <h2>{{ book.title }}</h2>
+            <h2> 
+                <a href="{{ url_for('show_reference', reference_type='book', reference_id=book.id) }}">
+                    {{ book.title }}
+                </a>
+            </h2>
 
             <p><strong>Tekijä:</strong> {{ book.author }}</p>
             <p><strong>Vuosi:</strong> {{ book.year }}</p>

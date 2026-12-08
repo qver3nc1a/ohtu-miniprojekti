@@ -22,7 +22,11 @@
 
     {% for paper in papers %} 
         <article> 
-            <h2>{{ paper.title }}</h2> 
+            <h2>
+                <a href="{{ url_for('show_reference', reference_type='paper', reference_id=paper.id) }}">
+                    {{ paper.title }}
+                </a>
+            </h2>
 
             <p><strong>Tekijä:</strong> {{ paper.author }}</p> 
             <p><strong>Vuosi:</strong> {{ paper.year }}</p> 
@@ -58,7 +62,11 @@
 
     {% for book in books %} 
         <article> 
-            <h2>{{ book.title }}</h2> 
+            <h2>
+                <a href="{{ url_for('show_reference', reference_type='book', reference_id=book.id) }}">
+                    {{ book.title }}
+                </a>
+            </h2>
 
             <p><strong>Tekijä:</strong> {{ book.author }}</p> 
             <p><strong>Vuosi:</strong> {{ book.year }}</p> 
@@ -88,7 +96,11 @@
 
     {% for conference in conferences %}
         <article>
-            <h2>{{ conference.title }}</h2>
+            <h2>
+                <a href="{{ url_for('show_reference', reference_type='conference', reference_id=conference.id) }}">
+                    {{ conference.title }}
+                </a>
+            </h2>
 
             <p><strong>Tekijä:</strong> {{ conference.author }}</p>
             <p><strong>Otsikko:</strong> {{ conference.title }}</p>
