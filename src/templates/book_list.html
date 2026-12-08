@@ -37,6 +37,10 @@
                 <input type="hidden" value="books" name="route"/>
                 <input type="submit" value="Poista viite" />
             </form>
+            <form action="/edit/book/{{ book.id }}" method="post">
+                <input type="hidden" value="books" name="route"/>
+                <input type="submit" value="Muokkaa viitettä" />
+            </form>
         </article>
     {% else %}
         <p>Kirjoja ei ole vielä lisätty.</p>

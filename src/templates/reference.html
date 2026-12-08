@@ -34,6 +34,10 @@
         {% if reference.pages %}
             <p><strong>Sivut:</strong> {{ reference.pages }}</p>
         {% endif %}
+        <form action="/edit/paper/{{ reference.id }}" method="post">
+            <input type="hidden" value="" name="route"/>
+            <input type="submit" value="Muokkaa viitettä" />
+        </form>
 
     {% elif reference_type == "book" %}
         {% if reference.year %}
@@ -45,6 +49,10 @@
         {% if reference.address %}
             <p><strong>Osoite:</strong> {{ reference.address }}</p>
         {% endif %}
+        <form action="/edit/book/{{ reference.id }}" method="post">
+            <input type="hidden" value="" name="route"/>
+            <input type="submit" value="Muokkaa viitettä" />
+        </form>
 
     {% elif reference_type == "conference" %}
         {% if reference.booktitle %}
@@ -83,6 +91,10 @@
         {% if reference.address %}
             <p><strong>Osoite:</strong> {{ reference.address }}</p>
         {% endif %}
+        <form action="/edit/conference/{{ reference.id }}" method="post">
+            <input type="hidden" value="" name="route"/>
+            <input type="submit" value="Muokkaa viitettä" />
+        </form>
     {% endif %}
 
 </body>

@@ -47,6 +47,10 @@
                 <input type="hidden" value="references" name="route"/>
                 <input type="submit" value="Poista viite" />
             </form>
+            <form action="/edit/paper/{{ paper.id }}" method="post">
+                <input type="hidden" value="references" name="route"/>
+                <input type="submit" value="Muokkaa viitettä" />
+            </form>
         </article> 
     {% else %}
         <p>Artikkeleita ei ole vielä lisätty.</p>
@@ -76,6 +80,10 @@
             <form action="/remove/book/{{ book.id }}" method="post">
                 <input type="hidden" value="references" name="route"/>
                 <input type="submit" value="Poista viite" />
+            </form>
+            <form action="/edit/book/{{ book.id }}" method="post">
+                <input type="hidden" value="references" name="route"/>
+                <input type="submit" value="Muokkaa viitettä" />
             </form>
         </article> 
     {% else %} 
@@ -136,6 +144,10 @@
             <form action="/remove/conference/{{ conference.id }}" method="post">
                 <input type="hidden" value="references" name="route"/>
                 <input type="submit" value="Poista viite" />
+            </form>
+            <form action="/edit/conference/{{ conference.id }}" method="post">
+                <input type="hidden" value="references" name="route"/>
+                <input type="submit" value="Muokkaa viitettä" />
             </form>
         </article>
     {% else %}

@@ -43,6 +43,10 @@
                 <input type="hidden" value="papers" name="route"/>
                 <input type="submit" value="Poista viite" />
             </form>
+            <form action="/edit/paper/{{ paper.id }}" method="post">
+                <input type="hidden" value="papers" name="route"/>
+                <input type="submit" value="Muokkaa viitettä" />
+            </form>
         </article> 
     {% else %} 
         <p>Artikkeleita ei ole vielä lisätty.</p> 

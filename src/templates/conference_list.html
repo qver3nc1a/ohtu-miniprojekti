@@ -61,6 +61,10 @@
                 <input type="hidden" value="conferences" name="route"/>
                 <input type="submit" value="Poista viite" />
             </form>
+            <form action="/edit/conference/{{ conference.id }}" method="post">
+                <input type="hidden" value="conferences" name="route"/>
+                <input type="submit" value="Muokkaa viitettä" />
+            </form>
         </article>
     {% else %}
         <p>Konferensseja ei ole vielä lisätty.</p>
