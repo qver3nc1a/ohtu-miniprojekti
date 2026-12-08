@@ -129,6 +129,10 @@
             {% if conference.address %}
                 <p><strong>Osoite:</strong> {{ conference.address }}</p>
             {% endif %}
+            <label>
+                <input form="download" type="checkbox" name="selected_references" value="conference:{{ conference.id }}">
+                Valitse
+            </label>
             <form action="/remove/conference/{{ conference.id }}" method="post">
                 <input type="hidden" value="references" name="route"/>
                 <input type="submit" value="Poista viite" />
