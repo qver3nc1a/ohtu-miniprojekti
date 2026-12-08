@@ -2,7 +2,7 @@
 Library  Browser
 
 *** Variables ***
-${SERVER}     localhost:5000
+${SERVER}     localhost:5001
 ${DELAY}      500ms
 ${HOME_URL}   http://${SERVER}
 ${NEW_PAPER_URL}  http://${SERVER}/new_paper
