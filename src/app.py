@@ -227,7 +227,8 @@ def add_new_reference():
 def bibtex():
     papers = get_papers()
     books = get_books()
-    return render_template("bibtex.html", papers=papers, books=books)
+    conferences = get_conferences()
+    return render_template("bibtex.html", papers=papers, books=books, conferences=conferences,)
 
 @app.route("/references.bib", methods=["GET", "POST"])
 def create_bibtex_file():
@@ -239,6 +240,7 @@ def create_bibtex_file():
 
         paper_ids = []
         book_ids = []
+        conference_ids = []
 
         for selected_reference in selected_references:
             try:
@@ -251,11 +253,17 @@ def create_bibtex_file():
                 paper_ids.append(reference_id)
             elif reference_type == "book":
                 book_ids.append(reference_id)
+            elif reference_type == "conference":
+                conference_ids.append(reference_id)
 
-        if not paper_ids and not book_ids:
+        if not paper_ids and not book_ids and not conference_ids:
             return "Ei valittuja viitteitä.", 400
 
-        references = create_file(paper_ids=paper_ids, book_ids=book_ids)
+        references = create_file(
+            paper_ids=paper_ids,
+            book_ids=book_ids,
+            conference_ids=conference_ids,
+        )
     else:
         references = create_file()
 
