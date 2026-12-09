@@ -1,0 +1,59 @@
+<body>
+    {% if papers or books or conferences %}
+
+        {% if papers != [] %}
+            <h1>Artikkelit</h1>
+        {% endif %}
+
+        {% for paper in papers %}
+            <section class="reference-item">
+                <label>
+                    <input form="select" type="checkbox" name="selected_references" value="paper:{{ paper.id }}">
+                    Valitse
+                </label>
+                <h3>{{ paper.title }} (Artikkeli)</h3>
+                <p>Tekijä: {{ paper.author }}</p>
+                <p>Vuosi: {{ paper.year }}</p>
+                <form id="delete" action="/remove/paper/{{ paper.id }}" method="post">
+                    <input class="button" form="delete" type="submit" value="Poista viite">
+                </form>
+            </section>
+        {% endfor %}
+
+        {% if books != [] %}
+            <h1>Kirjat</h1>
+        {% endif %}
+
+        {% for book in books %}
+            <section class="reference-item">
+                <h3>{{ book.title }} (Kirja)</h3>
+                <p>Tekijä: {{ book.author }}</p>
+                <p>Vuosi: {{ book.year }}</p>
+                <label>
+                    <input form="select" type="checkbox" name="selected_references" value="book:{{ book.id }}">
+                    Valitse
+                </label>
+            </section>
+        {% endfor %}
+
+        {% if conferences != [] %}
+            <h1>Konferenssit</h1>
+        {% endif %}
+
+        {% for conference in conferences %}
+            <section class="reference-item">
+                <h3>{{ conference.title }} (Konferenssi)</h3>
+                <p>Tekijä: {{ conference.author }}</p>
+                <p>Vuosi: {{ conference.year }}</p>
+                <label>
+                    <input form="select" type="checkbox" name="selected_references" value="conference:{{ conference.id }}">
+                Valitse
+                </label>
+            </section>
+        {% endfor %}
+
+    {% else %}
+        <p>Hakuehdoilla ei löytynyt viitteitä.</p>
+    {% endif %}
+
+</body>

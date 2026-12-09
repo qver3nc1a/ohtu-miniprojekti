@@ -13,7 +13,7 @@
     </p>
 
     <h1>Tallennetut artikkelit</h1> 
- 
+
     <form id="download" method="post" action="/references.bib"></form>
         <button form="download" type="submit">Lataa valitut viitteet</button>
         <label>
@@ -68,6 +68,7 @@
             });
         });
     </script>
+    {% include "_delete_confirmation.html" %}
 
 </body>
 </html>
