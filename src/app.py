@@ -1,11 +1,12 @@
 from flask import Flask, render_template, request, redirect, Response
 from flask import abort
 from src.database import create_tables, reset_database
-from src.papers import add_paper, get_papers, remove_paper
-from src.books import add_book, get_books, remove_book
-from src.conference import add_conference, get_conferences, remove_conference
+from src.papers import add_paper, get_papers, get_paper, remove_paper
+from src.books import add_book, get_books, get_book, remove_book
+from src.conference import add_conference, get_conferences, get_conference, remove_conference
 from src.references import create_file
 from src.search import search_references
+from src.tags import add_tag_to_reference, get_reference_tags
 
 app = Flask(__name__)
 create_tables()
@@ -75,6 +76,8 @@ def new_conference():
 def add_new_reference():
     #paper ja yhteiset kentät
     choice = request.form["choice"].strip()
+    tag_names = request.form.get("tag_names", "").split(",")
+    tag_names = [tag.strip() for tag in tag_names if tag.strip()]
     key = request.form["key"].strip()
     author = request.form["author"].strip()
     title = request.form["title"].strip()
@@ -129,7 +132,7 @@ def add_new_reference():
                 form=request.form
             )
 
-        add_paper(
+        reference_id=add_paper(
             key,
             author,
             title,
@@ -139,6 +142,9 @@ def add_new_reference():
             number,
             pages,
         )
+
+        for tag_name in tag_names:
+            add_tag_to_reference("paper", reference_id, tag_name)
 
     #book
     elif choice == "book":
@@ -169,7 +175,7 @@ def add_new_reference():
                 form=request.form
             )
 
-        add_book(
+        reference_id=add_book(
             key,
             author,
             title,
@@ -177,6 +183,9 @@ def add_new_reference():
             year,
             address,
         )
+
+        for tag_name in tag_names:
+            add_tag_to_reference("book", reference_id, tag_name)
 
     #conference
     elif choice == "conference":
@@ -208,7 +217,7 @@ def add_new_reference():
                     form=request.form
                 )
 
-        add_conference(
+        reference_id=add_conference(
             key,
             author,
             title,
@@ -225,6 +234,9 @@ def add_new_reference():
             publisher,
             address
         )
+        for tag_name in tag_names:
+            add_tag_to_reference("conference", reference_id, tag_name)
+
     return redirect("/")
 
 @app.route("/remove_references", methods=["POST"])
@@ -241,7 +253,8 @@ def remove_references():
 def bibtex():
     papers = get_papers()
     books = get_books()
-    return render_template("bibtex.html", papers=papers, books=books)
+    conferences = get_conferences()
+    return render_template("bibtex.html", papers=papers, books=books, conferences=conferences,)
 
 @app.route("/references.bib", methods=["GET", "POST"])
 def create_bibtex_file():
@@ -255,6 +268,7 @@ def create_bibtex_file():
 
         paper_ids = []
         book_ids = []
+        conference_ids = []
 
         for selected_reference in selected_references:
             try:
@@ -267,11 +281,17 @@ def create_bibtex_file():
                 paper_ids.append(reference_id)
             elif reference_type == "book":
                 book_ids.append(reference_id)
+            elif reference_type == "conference":
+                conference_ids.append(reference_id)
 
-        if not paper_ids and not book_ids:
+        if not paper_ids and not book_ids and not conference_ids:
             return "Ei valittuja viitteitä.", 400
 
-        references = create_file(paper_ids=paper_ids, book_ids=book_ids)
+        references = create_file(
+            paper_ids=paper_ids,
+            book_ids=book_ids,
+            conference_ids=conference_ids,
+        )
     else:
         references = create_file()
 
@@ -301,6 +321,27 @@ def remove_reference(reference_type, reference_id):
             remove_conference(reference_id)
 
     return redirect(f"/") #(f"/{route}")
+
+
+@app.route("/reference/<string:reference_type>/<int:reference_id>")
+def show_reference(reference_type, reference_id):
+    if reference_type == "paper":
+        reference = get_paper(reference_id)
+    elif reference_type == "book":
+        reference = get_book(reference_id)
+    elif reference_type == "conference":
+        reference = get_conference(reference_id)
+    else:
+        abort(404)
+
+    if reference is None:
+        abort(404)
+
+    tags = get_reference_tags(reference_type, reference_id)
+
+    return render_template("reference.html", reference=reference, reference_type=reference_type, tags=tags)
+
+
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5001)

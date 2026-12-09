@@ -16,9 +16,17 @@
 
     <form id="download" method="post" action="/references.bib"></form>
         <button form="download" type="submit">Lataa valitut viitteet</button>
+        <label>
+            <input type="checkbox" id="select-all">
+            Valitse kaikki
+        </label>
     {% for book in books %}
         <article>
-            <h2>{{ book.title }}</h2>
+            <h2> 
+                <a href="{{ url_for('show_reference', reference_type='book', reference_id=book.id) }}">
+                    {{ book.title }}
+                </a>
+            </h2>
 
             <p><strong>Tekijä:</strong> {{ book.author }}</p>
             <p><strong>Vuosi:</strong> {{ book.year }}</p>
@@ -42,6 +50,18 @@
         <p>Kirjoja ei ole vielä lisätty.</p>
     {% endfor %}
 
-    {% include "_delete_confirmation.html" %}
+    <script>
+        const selectAll = document.querySelector("#select-all");
+        const references = document.querySelectorAll(
+            'input[name="selected_references"]'
+        );
+
+        selectAll.addEventListener("change", () => {
+            references.forEach((checkbox) => {
+                checkbox.checked = selectAll.checked;
+            });
+        });
+    </script>
+
 </body>
 </html>

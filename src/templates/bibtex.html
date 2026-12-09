@@ -16,6 +16,10 @@
 
     <form method="post" action="/references.bib">
         <button type="submit">Lataa valitut viitteet</button>
+        <label>
+            <input type="checkbox" id="select-all">
+            Valitse kaikki
+        </label>
 
         {% for paper in papers %}
             <article class="bibtex-entry">
@@ -68,7 +72,38 @@
             <p>Kirjoja ei ole vielä lisätty.</p>
         {% endfor %}
 
+        {% for conference in conferences %}
+            <article class="bibtex-entry">
+                <p>@conference&#123;{{ conference.key }},<br>
+                {% for field in conference.keys()[2:] %}
+                    {% if conference[field] %}
+                        &emsp;{{ field }} = &#123;{{ conference[field] }}&#125;,<br>
+                    {% endif %}
+                {% endfor %}
+                &#125;</p>
+                <label>
+                    <input type="checkbox" name="selected_references" value="conference:{{ conference.id }}">
+                    Valitse
+                </label>
+            </article>
+        {% else %}
+            <p>Konferensseja ei ole vielä lisätty.</p>
+        {% endfor %}
+
     </form>
+
+    <script>
+        const selectAll = document.querySelector("#select-all");
+        const references = document.querySelectorAll(
+            'input[name="selected_references"]'
+        );
+
+        selectAll.addEventListener("change", () => {
+            references.forEach((checkbox) => {
+                checkbox.checked = selectAll.checked;
+            });
+        });
+    </script>
 
 </body>
 </html>

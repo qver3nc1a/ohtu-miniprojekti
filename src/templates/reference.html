@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ reference.title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+    <p>
+        <a class="button button-secondary" href="/">Takaisin etusivulle</a>
+    </p>
+
+    <h1>{{ reference.title }}</h1>
+
+    <p><strong>Tekijä:</strong> {{ reference.author }}</p>
+    <p><strong>Otsikko:</strong> {{ reference.title }}</p>
+
+    {% if reference_type == "paper" %}
+        {% if reference.year %}
+            <p><strong>Vuosi:</strong> {{ reference.year }}</p>
+        {% endif %}
+        {% if reference.journal %}
+            <p><strong>Julkaisu:</strong> {{ reference.journal }}</p>
+        {% endif %}
+        {% if reference.volume %}
+            <p><strong>Vuosikerta:</strong> {{ reference.volume }}</p>
+        {% endif %}
+        {% if reference.number %}
+            <p><strong>Numero:</strong> {{ reference.number }}</p>
+        {% endif %}
+        {% if reference.pages %}
+            <p><strong>Sivut:</strong> {{ reference.pages }}</p>
+        {% endif %}
+
+    {% elif reference_type == "book" %}
+        {% if reference.year %}
+            <p><strong>Vuosi:</strong> {{ reference.year }}</p>
+        {% endif %}
+        {% if reference.publisher %}
+            <p><strong>Kustantaja:</strong> {{ reference.publisher }}</p>
+        {% endif %}
+        {% if reference.address %}
+            <p><strong>Osoite:</strong> {{ reference.address }}</p>
+        {% endif %}
+
+    {% elif reference_type == "conference" %}
+        {% if reference.booktitle %}
+            <p><strong>Konferenssijulkaisu:</strong> {{ reference.booktitle }}</p>
+        {% endif %}
+        {% if reference.year %}
+            <p><strong>Vuosi:</strong> {{ reference.year }}</p>
+        {% endif %}
+        {% if reference.month %}
+            <p><strong>Kuukausi:</strong> {{ reference.month }}</p>
+        {% endif %}
+        {% if reference.editor %}
+            <p><strong>Editoija:</strong> {{ reference.editor }}</p>
+        {% endif %}
+        {% if reference.volume %}
+            <p><strong>Vuosikerta:</strong> {{ reference.volume }}</p>
+        {% endif %}
+        {% if reference.number %}
+            <p><strong>Numero:</strong> {{ reference.number }}</p>
+        {% endif %}
+        {% if reference.series %}
+            <p><strong>Sarja:</strong> {{ reference.series }}</p>
+        {% endif %}
+        {% if reference.pages %}
+            <p><strong>Sivut:</strong> {{ reference.pages }}</p>
+        {% endif %}
+        {% if reference.organization %}
+            <p><strong>Organisaatio:</strong> {{ reference.organization }}</p>
+        {% endif %}
+        {% if reference.note %}
+            <p><strong>Nootti:</strong> {{ reference.note }}</p>
+        {% endif %}
+        {% if reference.publisher %}
+            <p><strong>Kustantaja:</strong> {{ reference.publisher }}</p>
+        {% endif %}
+        {% if reference.address %}
+            <p><strong>Osoite:</strong> {{ reference.address }}</p>
+        {% endif %}
+    {% endif %}
+
+
+    <h2>Tagit</h2>
+
+    {% if tags %}
+        <ul>
+            {% for tag in tags %}
+                <li>{{ tag[1] }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Viitteelle ei ole vielä lisätty tägejä.</p>
+    {% endif %}
+
+</body>
+</html>

@@ -16,13 +16,21 @@
 
     <form id="download" method="post" action="/references.bib"></form>
         <button form="download" type="submit">Lataa valitut viitteet</button>
+        <label>
+            <input type="checkbox" id="select-all">
+            Valitse kaikki
+        </label>
     {% if papers != [] %}
         <h2>Artikkelit</h2>
     {% endif %}
 
     {% for paper in papers %} 
         <article> 
-            <h2>{{ paper.title }}</h2> 
+            <h2>
+                <a href="{{ url_for('show_reference', reference_type='paper', reference_id=paper.id) }}">
+                    {{ paper.title }}
+                </a>
+            </h2>
 
             <p><strong>Tekijä:</strong> {{ paper.author }}</p> 
             <p><strong>Vuosi:</strong> {{ paper.year }}</p> 
@@ -58,7 +66,11 @@
 
     {% for book in books %} 
         <article> 
-            <h2>{{ book.title }}</h2> 
+            <h2>
+                <a href="{{ url_for('show_reference', reference_type='book', reference_id=book.id) }}">
+                    {{ book.title }}
+                </a>
+            </h2>
 
             <p><strong>Tekijä:</strong> {{ book.author }}</p> 
             <p><strong>Vuosi:</strong> {{ book.year }}</p> 
@@ -88,7 +100,11 @@
 
     {% for conference in conferences %}
         <article>
-            <h2>{{ conference.title }}</h2>
+            <h2>
+                <a href="{{ url_for('show_reference', reference_type='conference', reference_id=conference.id) }}">
+                    {{ conference.title }}
+                </a>
+            </h2>
 
             <p><strong>Tekijä:</strong> {{ conference.author }}</p>
             <p><strong>Otsikko:</strong> {{ conference.title }}</p>
@@ -129,6 +145,10 @@
             {% if conference.address %}
                 <p><strong>Osoite:</strong> {{ conference.address }}</p>
             {% endif %}
+            <label>
+                <input form="download" type="checkbox" name="selected_references" value="conference:{{ conference.id }}">
+                Valitse
+            </label>
             <form action="/remove/conference/{{ conference.id }}" method="post">
                 <input type="hidden" value="references" name="route"/>
                 <input type="submit" value="Poista viite" />
@@ -138,6 +158,18 @@
         <p>Konferensseja ei ole vielä lisätty.</p>
     {% endfor %}
 
-    {% include "_delete_confirmation.html" %}
+    <script>
+        const selectAll = document.querySelector("#select-all");
+        const references = document.querySelectorAll(
+            'input[name="selected_references"]'
+        );
+
+        selectAll.addEventListener("change", () => {
+            references.forEach((checkbox) => {
+                checkbox.checked = selectAll.checked;
+            });
+        });
+    </script>
+
 </body>
 </html>

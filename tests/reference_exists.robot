@@ -43,6 +43,27 @@ Conference exists After Submission
     Click  css=button[value="conference"]
     Go To  ${CONFERENCE_URL}
     Get Text  body  *=  Conference Smith
+
+Check All Checkbox Selects Every Reference
+    Go To  ${NEW_PAPER_URL}
+    Fill Field  key  check-all-paper
+    Fill Field  author  Check All Author
+    Fill Field  title  Check All Paper
+    Fill Field  journal  Check All Journal
+    Fill Field  year  2020
+    Click  css=button[value="paper"]
+
+    Go To  ${NEW_BOOK_URL}
+    Fill Field  key  check-all-book
+    Fill Field  author  Check All Author
+    Fill Field  title  Check All Book
+    Fill Field  publisher  Check All Publisher
+    Fill Field  year  2020
+    Click  css=button[value="book"]
+
+    Go To  ${HOME_URL}/bibtex
+    Check All Checkbox Should Check All Checkboxes
+
 *** Keywords ***
 
 Fill Field
