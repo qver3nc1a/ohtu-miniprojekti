@@ -47,8 +47,11 @@
         <button type="submit">Hae</button>
     </form>
 
+    <button type="button" id="filter-open">Avaa suodatus ikkuna</button>
+    {% include "_filter_pop_up.html" %}
+
     {% if search_term %}
-        <h2>Hakutulokset</h2>
+    <h2>Hakutulokset</h2>
 
         {% if papers or books or conferences %}
 
@@ -98,8 +101,6 @@
             <p>Hakuehdoilla ei löytynyt viitteitä.</p>
         {% endif %}
     {% endif %}
-        {% include "_action_cards.html" %}
-
         <h1>Pookin viitteidenhallinta</h1>
 
         <section class="export-panel" aria-labelledby="export-heading">
@@ -122,16 +123,6 @@
             </form>
         </div>
         </p>
-
-        <form id="search" method="get" action="/">
-            <input type="text" name="search" placeholder="Hae tekijän, otsikon tai vuoden perusteella"
-                value="{{ search_term }}">
-            </p>
-            <button form="filter-form" id="filter-open">Avaa suodatus ikkuna</button>
-            {% include "_filter_pop_up.html" %}
-            <button form="search" type="submit">Hae</button>
-            </p>
-        </form>
 
         {% if search_term %}
         <h2>Hakutulokset</h2>
