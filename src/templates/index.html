@@ -16,88 +16,6 @@
             <h1>Tallenna viitteet ja lataa valmis viitetiedosto!</h1>
         </header>
 
-        <section class="action-grid" aria-label="Viitteiden hallinta">
-            <a class="action-card" href="/new_paper">
-                <span class="card-number">01</span>
-                <h2>Lisää artikkeli</h2>
-            </a>
-            <a class="action-card" href="/new_book">
-                <span class="card-number">02</span>
-                <h2>Lisää kirja</h2>
-            </a>
-            <a class="action-card" href="/new_conference">
-                <span class="card-number">03</span>
-                <h2>Lisää konferenssi</h2>
-            </a>
-            <a class="action-card" href="/references-menu">
-                <h2>Selaa viitteitä</h2>
-                <p>Löydät kaikki lisäämäsi viitteet täältä</p>
-            </a>
-        </section>
-    <h1>Pookin viitteidenhallinta</h1>
-
-    <form method="get" action="/">
-        <input
-            type="text"
-            name="search"
-            placeholder="Hae tekijän, otsikon tai vuoden perusteella"
-            value="{{ search_term }}"
-        >
-        </p>
-        <button type="submit">Hae</button>
-    </form>
-
-    {% if search_term %}
-        <h2>Hakutulokset</h2>
-
-        {% if papers or books or conferences %}
-
-            {% for paper in papers %}
-                <h3>
-                    <a href="{{ url_for('show_reference', reference_type='paper', reference_id=paper.id) }}">
-                        {{ paper.title }}
-                    </a>
-                    (Artikkeli)
-                </h3>
-                <p>Tekijä: {{ paper.author }}</p>
-                <p>Vuosi: {{ paper.year }}</p>
-                {% if paper.tags %}
-                    <p>Tagit: {{ paper.tags}}</p>
-                {% endif %}
-            {% endfor %}
-
-            {% for book in books %}
-                <h3>
-                    <a href="{{ url_for('show_reference', reference_type='book', reference_id=book.id) }}">
-                        {{ book.title }}
-                    </a>
-                    (Kirja)
-                </h3>
-                <p>Tekijä: {{ book.author }}</p>
-                <p>Vuosi: {{ book.year }}</p>
-                {% if book.tags %}
-                    <p>Tagit: {{ book.tags}}</p>
-                {% endif %}
-            {% endfor %}
-
-            {% for conference in conferences %}
-                <h3>
-                    <a href="{{ url_for('show_reference', reference_type='conference', reference_id=conference.id) }}">
-                        {{ conference.title }}
-                    </a>
-                    (Konferenssi)
-                </h3>
-                <p>Tekijä: {{ conference.author }}</p>
-                <p>Vuosi: {{ conference.year }}</p>
-                {% if conference.tags %}
-                    <p>Tagit: {{ conference.tags}}</p>
-                {% endif %}
-            {% endfor %}
-
-        {% else %}
-            <p>Hakuehdoilla ei löytynyt viitteitä.</p>
-        {% endif %}
-    {% endif %}
         {% include "_action_cards.html" %}
 
         <h1>Pookin viitteidenhallinta</h1>
@@ -112,6 +30,28 @@
                 <a href="/references.bib">Lataa .bib-tiedosto</a>
             </div>
         </section>
+        </p>
+        
+        <form id="search" method="get" action="/">
+                <input type="text" name="search" placeholder="Hae tekijän, otsikon tai vuoden perusteella"
+                value="{{ search_term }}">
+            </p>
+            <button form="search" type="submit">Hae</button>
+        </form>
+        </p>
+
+        <button id="filter-open">Avaa suodatus ikkuna</button>
+        {% include "_filter_pop_up.html" %}
+        </p>
+
+
+
+
+        {% if search_term %}
+        <h2>Hakutulokset</h2>
+        {% else %}
+        <h2>Kaikki viitteet</h2>
+        {% endif %}
 
         </p>
         <div>
@@ -123,21 +63,10 @@
         </div>
         </p>
 
-        <form id="search" method="get" action="/">
-            <input type="text" name="search" placeholder="Hae tekijän, otsikon tai vuoden perusteella"
-                value="{{ search_term }}">
-            </p>
-            <button form="filter-form" id="filter-open">Avaa suodatus ikkuna</button>
-            {% include "_filter_pop_up.html" %}
-            <button form="search" type="submit">Hae</button>
-            </p>
-        </form>
-
-        {% if search_term %}
-        <h2>Hakutulokset</h2>
-        {% else %}
-        <h2>Kaikki viitteet</h2>
-        {% endif %}
+        <label>
+            <input type="checkbox" id="select-all">
+            Valitse kaikki
+        </label>
 
         {% include "_list_search.html" %}
 

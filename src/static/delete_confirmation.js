@@ -17,8 +17,11 @@ if (deleteConfirmation) {
         }
 
         const submitter = event.submitter || null;
+        const action = submitter && submitter.hasAttribute("formaction")
+            ? submitter.formAction
+            : form.action;
         const actionUrl = new URL(
-            submitter && submitter.formAction ? submitter.formAction : form.action,
+            action,
             window.location.href
         );
         if (!actionUrl.pathname.startsWith("/remove/") && actionUrl.pathname !== "/remove_references") {

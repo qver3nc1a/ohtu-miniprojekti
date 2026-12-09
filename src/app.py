@@ -5,7 +5,7 @@ from src.papers import add_paper, get_papers, get_paper, remove_paper
 from src.books import add_book, get_books, get_book, remove_book
 from src.conference import add_conference, get_conferences, get_conference, remove_conference
 from src.references import create_file
-from src.search import search_references
+from src.search import filter_references, search_references
 from src.tags import add_tag_to_reference, get_reference_tags
 
 app = Flask(__name__)
@@ -16,12 +16,25 @@ create_tables()
 def index():
     search_term = request.args.get("search", "").strip()
 
+    filter_submitted = "filter_submitted" in request.args
+    selected_types = request.args.getlist("selected_reference_types")
+    title = request.args.get("title", "").strip()
+    author = request.args.get("author", "").strip()
+    year = request.args.get("year", "").strip()
+    tags = request.args.get("tags", "").strip()
+    sort_order = request.args.get("aakkos-jarjestys", "A")
+
     papers=[]
     books=[]
     conferences=[]
     
     if search_term:
         references = search_references(search_term)
+        papers = [ref for ref in references if ref["type"] == "paper"]
+        books = [ref for ref in references if ref["type"] == "book"]
+        conferences = [ref for ref in references if ref["type"] == "conference"]
+    elif filter_submitted:
+        references = filter_references(selected_types, title, author, year, tags, sort_order)
         papers = [ref for ref in references if ref["type"] == "paper"]
         books = [ref for ref in references if ref["type"] == "book"]
         conferences = [ref for ref in references if ref["type"] == "conference"]
@@ -33,10 +46,12 @@ def index():
     return render_template("index.html", papers=papers, books=books, conferences=conferences, search_term=search_term)
 
 
+
+# Poista
+
 @app.route("/references-menu")
 def references_menu():
     return render_template("references_menu.html")
-
 
 @app.route("/references")
 def references():
@@ -59,6 +74,9 @@ def books():
 def conferences():
     conferences = get_conferences()
     return render_template("conference_list.html", conferences=conferences)
+
+# Poista ^^^^^^
+
 
 @app.route("/new_paper")
 def new_paper():
@@ -243,11 +261,21 @@ def add_new_reference():
 def remove_references():
     if request.method == "POST":
         selected_references = request.form.getlist("selected_references")
-        return selected_references
-    # reference_id = request.form.get("reference_id")
-    # if reference_id:
-    #     delete_reference(reference_id)
-    # return redirect("/")
+        for selected_reference in selected_references:
+            try:
+                reference_type, reference_id = selected_reference.split(":", 1)
+                reference_id = int(reference_id)
+            except (TypeError, ValueError):
+                continue
+
+            if reference_type == "paper":
+                remove_paper(reference_id)
+            elif reference_type == "book":
+                remove_book(reference_id)
+            elif reference_type == "conference":
+                remove_conference(reference_id)
+    
+    return redirect("/")
 
 @app.route("/bibtex")
 def bibtex():
@@ -260,8 +288,6 @@ def bibtex():
 def create_bibtex_file():
     if request.method == "POST":
         selected_references = request.form.getlist("selected_references")
-
-        return selected_references # poista
     
         if not selected_references:
             return "Ei valittuja viitteitä.", 400
@@ -311,8 +337,6 @@ def remove_reference(reference_type, reference_id):
     #route = request.form.get("route")
 
     if request.method == "POST":
-        return str(f"{reference_type} {reference_id}") # poista
-    
         if reference_type == "paper":
             remove_paper(reference_id)
         elif reference_type == "book":
