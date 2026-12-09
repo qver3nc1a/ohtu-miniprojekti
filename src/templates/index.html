@@ -1,16 +1,14 @@
+
 <!DOCTYPE html>
 <html lang="fi">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Pookin viitteidenhallinta</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
-
 <body>
     <main>
-
         <header class="hero">
             <span class="eyebrow">Pookin viitteidenhallinta</span>
             <h1>Tallenna viitteet ja lataa valmis viitetiedosto!</h1>
@@ -47,11 +45,8 @@
         <button type="submit">Hae</button>
     </form>
 
-    <button type="button" id="filter-open">Avaa suodatus ikkuna</button>
-    {% include "_filter_pop_up.html" %}
-
     {% if search_term %}
-    <h2>Hakutulokset</h2>
+        <h2>Hakutulokset</h2>
 
         {% if papers or books or conferences %}
 
@@ -101,7 +96,6 @@
             <p>Hakuehdoilla ei löytynyt viitteitä.</p>
         {% endif %}
     {% endif %}
-        <h1>Pookin viitteidenhallinta</h1>
 
         <section class="export-panel" aria-labelledby="export-heading">
             <div>
@@ -113,27 +107,6 @@
                 <a href="/references.bib">Lataa .bib-tiedosto</a>
             </div>
         </section>
-
-        </p>
-        <div>
-            <form id="select" method="post">
-                <input class="button" form="select" type="submit" formaction="/references.bib" value="Lataa valitut viitteet">
-
-                <input class="button" form="select" type="submit" formaction="/remove_references" value="Poista valitut viitteet">
-            </form>
-        </div>
-        </p>
-
-        {% if search_term %}
-        <h2>Hakutulokset</h2>
-        {% else %}
-        <h2>Kaikki viitteet</h2>
-        {% endif %}
-
-        {% include "_list_search.html" %}
-
-        {% include "_delete_confirmation.html" %}
     </main>
 </body>
-
 </html>

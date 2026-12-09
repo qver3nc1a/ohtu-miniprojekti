@@ -25,10 +25,6 @@ def index():
         papers = [ref for ref in references if ref["type"] == "paper"]
         books = [ref for ref in references if ref["type"] == "book"]
         conferences = [ref for ref in references if ref["type"] == "conference"]
-    else:
-        papers = get_papers()
-        books = get_books()
-        conferences = get_conferences()
 
     return render_template("index.html", papers=papers, books=books, conferences=conferences, search_term=search_term)
 
@@ -239,16 +235,6 @@ def add_new_reference():
 
     return redirect("/")
 
-@app.route("/remove_references", methods=["POST"])
-def remove_references():
-    if request.method == "POST":
-        selected_references = request.form.getlist("selected_references")
-        return selected_references
-    # reference_id = request.form.get("reference_id")
-    # if reference_id:
-    #     delete_reference(reference_id)
-    # return redirect("/")
-
 @app.route("/bibtex")
 def bibtex():
     papers = get_papers()
@@ -306,11 +292,9 @@ def reset_database_route():
 
 @app.route("/remove/<string:reference_type>/<int:reference_id>", methods=["POST"])
 def remove_reference(reference_type, reference_id):
-    #route = request.form.get("route")
+    route = request.form.get("route")
 
     if request.method == "POST":
-        return str(f"{reference_type} {reference_id}") # poista
-    
         if reference_type == "paper":
             remove_paper(reference_id)
         elif reference_type == "book":
@@ -318,7 +302,7 @@ def remove_reference(reference_type, reference_id):
         elif reference_type == "conference":
             remove_conference(reference_id)
 
-    return redirect(f"/") #(f"/{route}")
+    return redirect(f"/{route}")
 
 
 @app.route("/reference/<string:reference_type>/<int:reference_id>")
