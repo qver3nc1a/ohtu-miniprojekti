@@ -15,7 +15,7 @@
                 <p>Tekijä: {{ paper.author }}</p>
                 <p>Vuosi: {{ paper.year }}</p>
                 <form id="delete" action="/remove/paper/{{ paper.id }}" method="post">
-                    <button form="delete" type="submit">Poista viite</button>
+                    <input class="button" form="delete" type="submit" value="Poista viite">
                 </form>
             </section>
         {% endfor %}
