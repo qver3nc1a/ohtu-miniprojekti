@@ -289,6 +289,7 @@ def create_bibtex_file():
     if request.method == "POST":
         selected_references = request.form.getlist("selected_references")
     
+
         if not selected_references:
             return "Ei valittuja viitteitä.", 400
 
