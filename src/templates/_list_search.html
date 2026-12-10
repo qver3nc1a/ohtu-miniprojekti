@@ -2,7 +2,7 @@
     {% if papers or books or conferences %}
 
         {% if papers != [] %}
-            <h1>Artikkelit</h1>
+            <h2>Artikkelit</h2>
         {% endif %}
 
         {% for paper in papers %}
@@ -12,10 +12,10 @@
                     Valitse
                 </label>
                 <h3>
+                    (Artikkeli)
                     <a href="{{ url_for('show_reference', reference_type='paper', reference_id=paper.id) }}">
                         {{ paper.title }}
                     </a>
-                    (Artikkeli)
                 </h3>
                 <p>Tekijä: {{ paper.author }}</p>
                 <p>Vuosi: {{ paper.year }}</p>
@@ -29,7 +29,7 @@
         {% endfor %}
 
         {% if books != [] %}
-            <h1>Kirjat</h1>
+            <h2>Kirjat</h2>
         {% endif %}
 
         {% for book in books %}
@@ -39,10 +39,10 @@
                     Valitse
                 </label>
                 <h3>
+                    (Kirja)
                     <a href="{{ url_for('show_reference', reference_type='book', reference_id=book.id) }}">
                         {{ book.title }}
                     </a>
-                    (Kirja)
                 </h3>
                 <p>Tekijä: {{ book.author }}</p>
                 <p>Vuosi: {{ book.year }}</p>
@@ -56,7 +56,7 @@
         {% endfor %}
 
         {% if conferences != [] %}
-            <h1>Konferenssit</h1>
+            <h2>Konferenssit</h2>
         {% endif %}
 
         {% for conference in conferences %}
@@ -66,10 +66,10 @@
                 Valitse
                 </label>
                 <h3>
+                    (Konferenssi)
                     <a href="{{ url_for('show_reference', reference_type='conference', reference_id=conference.id) }}">
                         {{ conference.title }}
                     </a>
-                    (Konferenssi)
                 </h3>
                 <p>Tekijä: {{ conference.author }}</p>
                 <p>Vuosi: {{ conference.year }}</p>
