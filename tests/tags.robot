@@ -18,7 +18,7 @@ Paper Should Be Saved With Tags
 
     Go To  ${HOME_URL}
     Fill Field  search  paper_testing
-    Click  css=form button[type="submit"]
+    Click  css=form button[form="search"]
 
     Get Text  body  *=  Robot Paper Tag Test
     Get Text  body  *=  paper_testing
@@ -38,7 +38,7 @@ Book Should Be Saved With Tags
 
     Go To  ${HOME_URL}
     Fill Field  search  book_testing
-    Click  css=form button[type="submit"]
+    Click  css=form button[form="search"]
 
     Get Text  body  *=  Robot Book Tag Test
     Get Text  body  *=  book_testing
@@ -56,7 +56,7 @@ Conference Should Be Saved With Tags
 
     Go To  ${HOME_URL}
     Fill Field  search  conference_testing
-    Click  css=form button[type="submit"]
+    Click  css=form button[form="search"]
 
     Get Text  body  *=  Robot Conference Tag Test
     Get Text  body  *=  conference_testing

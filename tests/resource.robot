@@ -2,18 +2,18 @@
 Library  Browser
 
 *** Variables ***
-${SERVER}     localhost:5001
+${SERVER}     localhost:5000
 ${DELAY}      500ms
 ${HOME_URL}   http://${SERVER}
 ${NEW_PAPER_URL}  http://${SERVER}/new_paper
 ${NEW_BOOK_URL}  http://${SERVER}/new_book
 ${NEW_CONFERENCE_URL}  http://${SERVER}/new_conference
-${PAPERS_URL}  http://${SERVER}/papers
-${BOOKS_URL}  http://${SERVER}/books
-${CONFERENCE_URL}  http://${SERVER}/conferences
+${PAPERS_URL}  http://${SERVER}/
+${BOOKS_URL}  http://${SERVER}/
+${CONFERENCE_URL}  http://${SERVER}/
 ${RESET_URL}  http://${SERVER}/reset_db
 ${BROWSER}    chromium
-${HEADLESS}   false
+${HEADLESS}   true
 
 *** Keywords ***
 Open And Configure Browser

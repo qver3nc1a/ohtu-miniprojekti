@@ -45,39 +45,6 @@ def index():
 
     return render_template("index.html", papers=papers, books=books, conferences=conferences, search_term=search_term)
 
-
-
-# Poista
-
-@app.route("/references-menu")
-def references_menu():
-    return render_template("references_menu.html")
-
-@app.route("/references")
-def references():
-    papers = get_papers()
-    books = get_books()
-    conferences = get_conferences()
-    return render_template("reference_list.html", papers=papers, books=books, conferences=conferences)
-
-@app.route("/papers")
-def papers():
-    papers = get_papers()
-    return render_template("paper_list.html", papers=papers)
-
-@app.route("/books")
-def books():
-    books = get_books()
-    return render_template("book_list.html", books=books)
-
-@app.route("/conferences")
-def conferences():
-    conferences = get_conferences()
-    return render_template("conference_list.html", conferences=conferences)
-
-# Poista ^^^^^^
-
-
 @app.route("/new_paper")
 def new_paper():
     return render_template("new_reference.html", selected_type="paper")
