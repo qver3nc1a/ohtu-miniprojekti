@@ -1,4 +1,3 @@
-
 *** Settings ***
 Resource  resource.robot
 Suite Setup      Open And Configure Browser
@@ -17,7 +16,7 @@ Reference Should Be Found With Search
 
     Go To  ${HOME_URL}
     Fill Field  search  Robot Search Test
-    Click  css=form button[type="submit"]
+    Click  css=form button[form="search"]
 
     Get Text  body  *=  Robot Search Test
 

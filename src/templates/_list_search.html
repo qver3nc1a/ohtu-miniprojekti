@@ -1,0 +1,101 @@
+<body>
+    {% if papers or books or conferences %}
+
+        {% if papers != [] %}
+            <h2>Artikkelit</h2>
+        {% endif %}
+
+        {% for paper in papers %}
+            <section class="reference-item">
+                <label>
+                    <input form="select" type="checkbox" name="selected_references" value="paper:{{ paper.id }}">
+                    Valitse
+                </label>
+                <h3>
+                    (Artikkeli)
+                    <a href="{{ url_for('show_reference', reference_type='paper', reference_id=paper.id) }}">
+                        {{ paper.title }}
+                    </a>
+                </h3>
+                <p>Tekijä: {{ paper.author }}</p>
+                <p>Vuosi: {{ paper.year }}</p>
+                {% if paper.tags %}
+                    <p>Tagit: {{ paper.tags}}</p>
+                {% endif %}
+                <form action="/remove/paper/{{ paper.id }}" method="post">
+                    <button type="submit" value="delete">Poista Artikkeli</button>
+                </form>
+            </section>
+        {% endfor %}
+
+        {% if books != [] %}
+            <h2>Kirjat</h2>
+        {% endif %}
+
+        {% for book in books %}
+            <section class="reference-item">
+                <label>
+                    <input form="select" type="checkbox" name="selected_references" value="book:{{ book.id }}">
+                    Valitse
+                </label>
+                <h3>
+                    (Kirja)
+                    <a href="{{ url_for('show_reference', reference_type='book', reference_id=book.id) }}">
+                        {{ book.title }}
+                    </a>
+                </h3>
+                <p>Tekijä: {{ book.author }}</p>
+                <p>Vuosi: {{ book.year }}</p>
+                {% if book.tags %}
+                    <p>Tagit: {{ book.tags}}</p>
+                {% endif %}
+                <form action="/remove/book/{{ book.id }}" method="post">
+                    <button type="submit">Poista Kirja</button>
+                </form>
+            </section>
+        {% endfor %}
+
+        {% if conferences != [] %}
+            <h2>Konferenssit</h2>
+        {% endif %}
+
+        {% for conference in conferences %}
+            <section class="reference-item">
+                <label>
+                    <input form="select" type="checkbox" name="selected_references" value="conference:{{ conference.id }}">
+                Valitse
+                </label>
+                <h3>
+                    (Konferenssi)
+                    <a href="{{ url_for('show_reference', reference_type='conference', reference_id=conference.id) }}">
+                        {{ conference.title }}
+                    </a>
+                </h3>
+                <p>Tekijä: {{ conference.author }}</p>
+                <p>Vuosi: {{ conference.year }}</p>
+                {% if conference.tags %}
+                    <p>Tagit: {{ conference.tags}}</p>
+                {% endif %}
+                <form action="/remove/conference/{{ conference.id }}" method="post">
+                    <button type="submit">Poista Konferenssi</button>
+                </form>
+            </section>
+        {% endfor %}
+
+    {% else %}
+        <p>Hakuehdoilla ei löytynyt viitteitä.</p>
+    {% endif %}
+
+    <script>
+        const selectAll = document.querySelector("#select-all");
+        const references = document.querySelectorAll(
+            'input[name="selected_references"]'
+        );
+        
+        selectAll.addEventListener("change", () => {
+            references.forEach((checkbox) => {
+                checkbox.checked = selectAll.checked;
+            });
+        });
+        </script>
+</body>
