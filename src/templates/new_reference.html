@@ -224,7 +224,7 @@
             <div class="field show-paper show-book show-conference">
                 <p>
                     <label for="tag_names">Tägit (erota pilkulla):</label>
-                    <input type="text" id="tag_names" name="tag_names" placeholder="esim. aihe, teema, tutkimusala">
+                    <input type="text" id="tag_names" name="tag_names" value="{{ form.get('tag_names', '') if form else '' }}" placeholder="esim. aihe, teema, tutkimusala">
                 </p>
             </div>
             

@@ -11,7 +11,7 @@ ${NEW_CONFERENCE_URL}  http://${SERVER}/new_conference
 ${PAPERS_URL}  http://${SERVER}/
 ${BOOKS_URL}  http://${SERVER}/
 ${CONFERENCE_URL}  http://${SERVER}/
-${RESET_URL}  http://${SERVER}/reset_db
+${RESET_URL}  http://${SERVER}/reset-database
 ${BROWSER}    chromium
 ${HEADLESS}   false
 

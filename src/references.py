@@ -13,11 +13,11 @@ def list_references(type=None):
     references = ""
 
     for reference in references_sql:
-            references += f"@{reference["ref_type"]}{{{reference["key"]},\n"
-            for value in reference.keys()[3:]:
-                if reference[value]:
-                     references += f"    {value} = {{{reference[value]}}},\n"
-            references += f"}}\n\n"
+        references += f"@{reference["ref_type"]}{{{reference["key"]},\n"
+        for value in reference.keys()[3:]:
+            if reference[value]:
+                references += f"    {value} = {{{reference[value]}}},\n"
+        references += f"}}\n\n"
 
     return references
 

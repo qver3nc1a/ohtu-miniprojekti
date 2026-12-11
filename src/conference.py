@@ -1,11 +1,35 @@
 from src import db
 from src.database import get_connection
 
-def add_conference(key, author, title, booktitle, year, month, editor, volume, number, series, pages, organization, note, publisher, address):
+def add_conference(
+    key,
+    author,
+    title,
+    booktitle,
+    year,
+    month,
+    editor,
+    volume,
+    number,
+    series,
+    pages,
+    organization,
+    note,
+    publisher,
+    address,
+):
     connect = get_connection()
-    cursor=connect.execute(
-        "INSERT INTO conferences (key, author, title, booktitle, year, month, editor, volume, number, series, pages, organization, note, publisher, address) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-        (key, author, title, booktitle, year, month, editor, volume, number, series, pages, organization, note, publisher, address)
+    cursor = connect.execute(
+        """
+        INSERT INTO conferences (
+            key, author, title, booktitle, year, month, editor, volume,
+            number, series, pages, organization, note, publisher, address
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        (
+            key, author, title, booktitle, year, month, editor, volume,
+            number, series, pages, organization, note, publisher, address,
+        ),
     )
     connect.commit()
     conference_id = cursor.lastrowid
@@ -13,7 +37,8 @@ def add_conference(key, author, title, booktitle, year, month, editor, volume, n
     return conference_id
 
 def get_conferences():
-    sql = """SELECT id, key, author, title, booktitle, year, month, editor, volume, number, series, pages, organization, note, publisher, address
+    sql = """SELECT id, key, author, title, booktitle, year, month, editor,
+                    volume, number, series, pages, organization, note, publisher, address
              FROM conferences"""
     return db.query(sql)
 

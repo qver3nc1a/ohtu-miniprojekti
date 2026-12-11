@@ -36,7 +36,7 @@ def index():
     papers=[]
     books=[]
     conferences=[]
-    
+
     if search_term:
         references = search_references(search_term)
         papers = [ref for ref in references if ref["type"] == "paper"]
@@ -81,6 +81,14 @@ def new_book():
 def new_conference():
     return render_template("new_reference.html", selected_type="conference")
 
+def render_reference_error(message):
+    return render_template(
+        "new_reference.html",
+        error=message,
+        form=request.form,
+        selected_type=request.form.get("choice"),
+    )
+
 @app.route("/add_reference", methods=["POST"])
 def add_new_reference():
     #paper ja yhteiset kentät
@@ -103,7 +111,7 @@ def add_new_reference():
     series = request.form["series"].strip()
     organization = request.form["organization"].strip()
     note = request.form["note"].strip()
-    
+
     #book
     publisher = request.form["publisher"].strip()
     address = request.form["address"].strip()
@@ -111,10 +119,8 @@ def add_new_reference():
     #paper
     if choice == "paper":
         if not key or not author or not title or not journal or not year:
-            return render_template(
-                "new_paper.html",
-                error="Viiteavain, tekijä, otsikko, julkaisu ja julkaisuvuosi ovat pakollisia",
-                form=request.form
+            return render_reference_error(
+                "Viiteavain, tekijä, otsikko, julkaisu ja julkaisuvuosi ovat pakollisia"
             )
         try:
             year = int(year)
@@ -123,23 +129,13 @@ def add_new_reference():
             if number:
                 number = int(number)
         except ValueError:
-            return render_template(
-                "new_reference.html",
-                error="Vuoden, vuosikerran ja numeron täytyy olla numeroita",
-                form=request.form
+            return render_reference_error(
+                "Vuoden, vuosikerran ja numeron täytyy olla numeroita"
             )
         if year < 0:
-            return render_template(
-                "new_reference.html",
-                error="Vuosi ei voi olla negatiivinen",
-                form=request.form
-            )
+            return render_reference_error("Vuosi ei voi olla negatiivinen")
         if year > 2026:
-            return render_template(
-                "new_reference.html",
-                error="Vuosi ei voi olla tulevaisuudessa",
-                form=request.form
-            )
+            return render_reference_error("Vuosi ei voi olla tulevaisuudessa")
 
         reference_id=add_paper(
             key,
@@ -158,31 +154,17 @@ def add_new_reference():
     #book
     elif choice == "book":
         if not key or not title or not author or not year:
-            return render_template(
-                "new_book.html",
-                error="Viiteavain, otsikko, kirjoittaja ja julkaisuvuosi ovat pakollisia",
-                form=request.form
+            return render_reference_error(
+                "Viiteavain, otsikko, kirjoittaja ja julkaisuvuosi ovat pakollisia"
             )
         try:
             year = int(year)
         except ValueError:
-            return render_template(
-                "new_reference.html",
-                error="Vuoden täytyy olla numero",
-                form=request.form
-            )
+            return render_reference_error("Vuoden täytyy olla numero")
         if year < 0:
-            return render_template(
-                "new_reference.html",
-                error="Vuosi ei voi olla negatiivinen",
-                form=request.form
-            )
+            return render_reference_error("Vuosi ei voi olla negatiivinen")
         if year > 2026:
-            return render_template(
-                "new_reference.html",
-                error="Vuosi ei voi olla tulevaisuudessa",
-                form=request.form
-            )
+            return render_reference_error("Vuosi ei voi olla tulevaisuudessa")
 
         reference_id=add_book(
             key,
@@ -199,32 +181,18 @@ def add_new_reference():
     #conference
     elif choice == "conference":
         if not key or not title or not author:
-            return render_template(
-                "new_conference.html",
-                error="Viiteavain, otsikko ja kirjoittaja ovat pakollisia",
-                form=request.form
+            return render_reference_error(
+                "Viiteavain, otsikko ja kirjoittaja ovat pakollisia"
             )
         if year:
             try:
                 year = int(year)
             except ValueError:
-                return render_template(
-                    "new_reference.html",
-                    error="Vuoden täytyy olla numero",
-                    form=request.form
-                )
+                return render_reference_error("Vuoden täytyy olla numero")
             if year < 0:
-                return render_template(
-                    "new_reference.html",
-                    error="Vuosi ei voi olla negatiivinen",
-                    form=request.form
-                )
+                return render_reference_error("Vuosi ei voi olla negatiivinen")
             if year > 2026:
-                return render_template(
-                    "new_reference.html",
-                    error="Vuosi ei voi olla tulevaisuudessa",
-                    form=request.form
-                )
+                return render_reference_error("Vuosi ei voi olla tulevaisuudessa")
 
         reference_id=add_conference(
             key,
@@ -265,7 +233,7 @@ def remove_references():
                 remove_book(reference_id)
             elif reference_type == "conference":
                 remove_conference(reference_id)
-    
+
     return redirect("/")
 
 @app.route("/bibtex")
@@ -279,7 +247,7 @@ def bibtex():
 def create_bibtex_file():
     if request.method == "POST":
         selected_references = request.form.getlist("selected_references")
-    
+
 
         if not selected_references:
             return "Ei valittuja viitteitä.", 400
