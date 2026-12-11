@@ -23,7 +23,7 @@
                     <p>Tagit: {{ paper.tags}}</p>
                 {% endif %}
                 <form action="/remove/paper/{{ paper.id }}" method="post">
-                    <button type="submit">Poista Artikkeli</button>
+                    <button type="submit" value="delete">Poista Artikkeli</button>
                 </form>
             </section>
         {% endfor %}

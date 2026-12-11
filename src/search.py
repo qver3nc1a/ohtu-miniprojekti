@@ -70,8 +70,8 @@ def search_references(search_term):
 def filter_references(reference_types, title, author, year, tags, sort_order):
 
     params_per_type = (
-        title, title, f"%{title}%",
         author, author, f"%{author}%",
+        title, title, f"%{title}%",
         year, year, f"%{year}%",
         tags, tags, f"%{tags}%",
     )
