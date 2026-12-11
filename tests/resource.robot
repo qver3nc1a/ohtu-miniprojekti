@@ -13,7 +13,7 @@ ${BOOKS_URL}  http://${SERVER}/
 ${CONFERENCE_URL}  http://${SERVER}/
 ${RESET_URL}  http://${SERVER}/reset_db
 ${BROWSER}    chromium
-${HEADLESS}   false
+${HEADLESS}   true
 
 *** Keywords ***
 Open And Configure Browser
