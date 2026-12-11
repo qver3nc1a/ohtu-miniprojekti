@@ -156,16 +156,14 @@ def test_conference_is_available_for_preview_and_selected_export():
         patch.object(app_module, "get_conferences", return_value=[conference]),
     ):
         preview = client.get("/bibtex")
-        reference_list = client.get("/references")
-        conference_list = client.get("/conferences")
+        reference_list = client.get("/")
 
     assert preview.status_code == 200
     assert b"@conference&#123;sample-conference" in preview.data
     assert b'value="conference:3"' in preview.data
     assert reference_list.status_code == 200
     assert b'value="conference:3"' in reference_list.data
-    assert conference_list.status_code == 200
-    assert b"A Conference Paper" in conference_list.data
+    assert b"A Conference Paper" in reference_list.data
 
     with patch.object(
         app_module, "create_file", return_value="@conference{sample-conference}"
