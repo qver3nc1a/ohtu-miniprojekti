@@ -2,7 +2,7 @@
 Library  Browser
 
 *** Variables ***
-${SERVER}     localhost:5000
+${SERVER}     localhost:5001
 ${DELAY}      500ms
 ${HOME_URL}   http://${SERVER}
 ${NEW_PAPER_URL}  http://${SERVER}/new_paper
@@ -13,7 +13,7 @@ ${BOOKS_URL}  http://${SERVER}/
 ${CONFERENCE_URL}  http://${SERVER}/
 ${RESET_URL}  http://${SERVER}/reset_db
 ${BROWSER}    chromium
-${HEADLESS}   true
+${HEADLESS}   false
 
 *** Keywords ***
 Open And Configure Browser
