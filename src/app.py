@@ -36,7 +36,7 @@ def index():
     papers=[]
     books=[]
     conferences=[]
-    
+
     if search_term:
         references = search_references(search_term)
         papers = [ref for ref in references if ref["type"] == "paper"]
@@ -111,7 +111,7 @@ def add_new_reference():
     series = request.form["series"].strip()
     organization = request.form["organization"].strip()
     note = request.form["note"].strip()
-    
+
     #book
     publisher = request.form["publisher"].strip()
     address = request.form["address"].strip()
@@ -233,7 +233,7 @@ def remove_references():
                 remove_book(reference_id)
             elif reference_type == "conference":
                 remove_conference(reference_id)
-    
+
     return redirect("/")
 
 @app.route("/bibtex")
@@ -247,7 +247,7 @@ def bibtex():
 def create_bibtex_file():
     if request.method == "POST":
         selected_references = request.form.getlist("selected_references")
-    
+
 
         if not selected_references:
             return "Ei valittuja viitteitä.", 400

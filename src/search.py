@@ -78,7 +78,7 @@ def filter_references(
         tags, tags, f"%{tags}%",
     )
     queries = []
-    
+
     if "paper" in reference_types:
         queries.append("""
             SELECT id, key, author, title, journal, year, 'paper' AS type,
