@@ -4,7 +4,7 @@
             <form id="filter-form" method="get" action="/" >
 
                 <h2 id="filter-config-title">Suodatus</h2>
-                
+
                 <label>
                     <input form="filter-form" type="checkbox" name="selected_reference_types" value="paper" checked>
                     Näytä artikkelit
@@ -21,14 +21,32 @@
                 </label>
 
                 </p>
-                <label for="aakkos-jarjestys"> Aakkos jarjestys </label>
-                <select name="aakkos-jarjestys" id="aakkos-jarjestys">
-                    <optgroup>
-                        <option value="A">A-Ö</option>
-                        <option value="Ö">Ö-A</option>
-                    </optgroup>
+
+                <label for="sort-field">Järjestä kentän mukaan</label>
+                <select name="sort-field" id="sort-field">
+                    <option value="title" {% if sort_field == "title" %}selected{% endif %}>Otsikko</option>
+                    <option value="author" {% if sort_field == "author" %}selected{% endif %}>Tekijä</option>
+                    <option value="year" {% if sort_field == "year" %}selected{% endif %}>Vuosi</option>
                 </select>
+
+                <div id="alphabet-order-control">
+                    <label for="alphabet-order">Aakkosjärjestys</label>
+                    <select name="alphabet-order" id="alphabet-order">
+                        <option value="A" {% if alphabet_order == "A" %}selected{% endif %}>A-Ö</option>
+                        <option value="Ö" {% if alphabet_order == "Ö" %}selected{% endif %}>Ö-A</option>
+                    </select>
+                </div>
+
+                <div id="numeric-order-control">
+                    <label for="numeric-order">Vuoden järjestys</label>
+                    <select name="numeric-order" id="numeric-order">
+                        <option value="small-big" {% if numeric_order == "small-big" %}selected{% endif %}>Pienemmästä suurempaan</option>
+                        <option value="big-small" {% if numeric_order == "big-small" %}selected{% endif %}>Suuremmasta pienempään</option>
+                    </select>
+                </div>
+
                 </p>
+
                 <label for="filter-title">Otsikko:</label>
                 <input form="filter-form" type="text" id="filter-title" name="title" value="{{ filter_title }}">
 

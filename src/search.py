@@ -67,7 +67,9 @@ def search_references(search_term):
 
     return db.query(sql, params)
 
-def filter_references(reference_types, title, author, year, tags, sort_order):
+def filter_references(
+    reference_types, title, author, year, tags, sort_field="title", sort_direction="ASC"
+):
 
     params_per_type = (
         author, author, f"%{author}%",
@@ -144,6 +146,17 @@ def filter_references(reference_types, title, author, year, tags, sort_order):
     if not queries:
         return []
 
-    sql = " UNION ALL ".join(queries)
+    sort_columns = {
+        "title": "title COLLATE NOCASE",
+        "author": "author COLLATE NOCASE",
+        "year": "CAST(year AS INTEGER)",
+    }
+    sort_column = sort_columns.get(sort_field, sort_columns["title"])
+    direction = sort_direction if sort_direction in {"ASC", "DESC"} else "ASC"
+
+    sql = (
+        f"SELECT * FROM ({' UNION ALL '.join(queries)}) AS filtered_references "
+        f"ORDER BY {sort_column} {direction}"
+    )
     params = params_per_type * len(queries)
     return db.query(sql, params)

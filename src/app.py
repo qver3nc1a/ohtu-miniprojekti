@@ -22,7 +22,16 @@ def index():
     author = request.args.get("author", "").strip()
     year = request.args.get("year", "").strip()
     tags = request.args.get("tags", "").strip()
-    sort_order = request.args.get("aakkos-jarjestys", "A")
+    sort_field = request.args.get("sort-field", "title")
+    if sort_field not in {"title", "author", "year"}:
+        sort_field = "title"
+
+    if sort_field == "year":
+        numeric_order = request.args.get("numeric-order", "small-big")
+        sort_direction = "DESC" if numeric_order == "big-small" else "ASC"
+    else:
+        alphabet_order = request.args.get("alphabet-order", "A")
+        sort_direction = "DESC" if alphabet_order == "Ö" else "ASC"
 
     papers=[]
     books=[]
@@ -34,7 +43,9 @@ def index():
         books = [ref for ref in references if ref["type"] == "book"]
         conferences = [ref for ref in references if ref["type"] == "conference"]
     elif filter_submitted:
-        references = filter_references(selected_types, title, author, year, tags, sort_order)
+        references = filter_references(
+            selected_types, title, author, year, tags, sort_field, sort_direction
+        )
         papers = [ref for ref in references if ref["type"] == "paper"]
         books = [ref for ref in references if ref["type"] == "book"]
         conferences = [ref for ref in references if ref["type"] == "conference"]
@@ -43,7 +54,20 @@ def index():
         books = get_books()
         conferences = get_conferences()
 
-    return render_template("index.html", papers=papers, books=books, conferences=conferences, search_term=search_term)
+    return render_template(
+        "index.html",
+        papers=papers,
+        books=books,
+        conferences=conferences,
+        search_term=search_term,
+        filter_title=title,
+        filter_author=author,
+        filter_year=year,
+        filter_tags=tags,
+        sort_field=sort_field,
+        alphabet_order=request.args.get("alphabet-order", "A"),
+        numeric_order=request.args.get("numeric-order", "small-big"),
+    )
 
 @app.route("/new_paper")
 def new_paper():
