@@ -326,7 +326,7 @@ def reset_database_route():
 
 @app.route("/remove/<string:reference_type>/<int:reference_id>", methods=["POST"])
 def remove_reference(reference_type, reference_id):
-    #route = request.form.get("route")
+    route = request.form.get("route")
 
     if request.method == "POST":
         if reference_type == "paper":
@@ -336,7 +336,7 @@ def remove_reference(reference_type, reference_id):
         elif reference_type == "conference":
             remove_conference(reference_id)
 
-    return redirect(f"/") #(f"/{route}")
+    return redirect(f"/{route}")
 
 
 @app.route("/reference/<string:reference_type>/<int:reference_id>")
