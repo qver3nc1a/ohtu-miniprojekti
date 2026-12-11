@@ -3,7 +3,6 @@
 echo "Running tests"
 
 # luodaan tietokanta
-# uv run python src/db_helper.py
 
 echo "DB setup done"
 
