@@ -156,6 +156,11 @@ input:focus-visible {
     background: #fffdfa;
 }
 
+.reference-item > form {
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
 .export-panel {
     display: flex;
     flex-wrap: wrap;
